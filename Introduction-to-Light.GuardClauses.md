@@ -19,7 +19,7 @@ public class Foo
 }
 ```
 
-Light.GuardClauses simplifies these precondition checks for you by providing extension methods that you can directly call on your parameters:
+**Light.GuardClauses** simplifies these precondition checks for you by providing extension methods that you can directly call on your parameters:
 
 ```csharp
 public class Foo
@@ -33,7 +33,7 @@ public class Foo
 }
 ```
 
-Light.GuardClauses provides checks for a vast amount of scenarios like strings, collections, enums, URIs, `DateTime`, `Type`, `IComparable<T>`, `IEnumerable`and `IEnumerable<T>`. Just have a look at these scenarios:
+**Light.GuardClauses** includes assertions for a vast amount of scenarios like checking strings, collections, enums, URIs, `DateTime`, `Type`, `IComparable<T>`, `IEnumerable`and `IEnumerable<T>`. Just have a look at these scenarios:
 
 ```csharp
 public class ConsoleWriter
@@ -70,8 +70,12 @@ public class WebGateway
 }
 ```
 
+Every assertion is well-documented - explore them using IntelliSense.
+
 ## Light.GuardClauses is optimized
 
-Since version 4.x, Light.GuardClauses is optimized for performance. With the incredible help of @redknightlois and the awesome tool [Benchmark.NET](https://github.com/dotnet/BenchmarkDotNet), most assertions are as fast as your imperative code would be.
+Since version 4.x, **Light.GuardClauses** is optimized for performance. With the incredible help of [@redknightlois](https://github.com/redknightlois) and the awesome tool [Benchmark.NET](https://github.com/dotnet/BenchmarkDotNet), most assertions are as fast as your imperative code would be.
 
-Furthermore, Light.GuardClauses has support for ReSharper since version 4.x. Via [Contract Annotations](https://www.jetbrains.com/help/resharper/Contract_Annotations.html), R# knows when assertions do not return a null value and thus removes squiggly lines indicating a possible `NullReferenceException`.
+Furthermore, **Light.GuardClauses** has support for ReSharper since version 4.x. Via [Contract Annotations](https://www.jetbrains.com/help/resharper/Contract_Annotations.html), R# knows when assertions do not return a null value and thus removes squiggly lines indicating a possible `NullReferenceException`.
+
+And, of course, the functional correctness of **Light.GuardClauses** is covered by a vast suite of automated tests.
