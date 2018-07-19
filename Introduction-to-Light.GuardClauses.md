@@ -1,0 +1,77 @@
+# Light.GuardClauses
+
+## Easy precondition checks in .NET
+
+As a software developer, you're used to writing `if` statements at the beginning of your methods which validate the parameters that are passed in. Most often you'll probably check for null:
+
+```csharp
+public class Foo
+{
+    private readonly IBar _bar;
+    
+    public Foo(IBar bar)
+    {
+        if (bar == null)
+            throw new ArgumentNullException(nameof(bar));
+        
+        _bar = bar;
+    }
+}
+```
+
+Light.GuardClauses simplifies these precondition checks for you by providing extension methods that you can directly call on your parameters:
+
+```csharp
+public class Foo
+{
+    private readonly IBar _bar;
+    
+    public Foo(IBar bar)
+    {
+        _bar = bar.MustNotBeNull(nameof(bar));
+    }
+}
+```
+
+Light.GuardClauses provides checks for a vast amount of scenarios like strings, collections, enums, URIs, `DateTime`, `Type`, `IComparable<T>`, `IEnumerable`and `IEnumerable<T>`. Just have a look at these scenarios:
+
+```csharp
+public class ConsoleWriter
+{
+    private readonly ConsoleColor _foregroundColor;
+
+    public ConsoleWriter(ConsoleColor foregroundColor = ConsoleColor.Black) =>
+        _foregroundColor = foregroundColor.MustBeValidEnumValue(nameof(foregroundColor));
+}
+```
+
+```csharp
+public void SetMovieRating(Guid movieId, int numberOfStars)
+{
+    movieId.MustNotBeEmpty();
+    numberOfStars.MustBeIn(Range<int>.FromInclusive(0).ToInclusive(5));
+    
+    var movie = _movieRepo.GetById(movieId);
+    movie.AddRating(numberOfStars);
+}
+```
+
+```csharp
+public class WebGateway
+{
+    private readonly HttpClient _httpClient;
+    private readonly Uri _targetUrl;
+
+    public WebGateway(HttpClient httpClient, Uri targetUrl)
+    {
+        _httpClient = httpClient.MustNotBeNull(nameof(httpClient));
+        _targetUrl = targetUrl.MustBeHttpOrHttpsUrl(nameof(targetUrl));
+    }
+}
+```
+
+## Light.GuardClauses is optimized
+
+Since version 4.x, Light.GuardClauses is optimized for performance. With the incredible help of @redknightlois and the awesome tool [Benchmark.NET](https://github.com/dotnet/BenchmarkDotNet), most assertions are as fast as your imperative code would be.
+
+Furthermore, Light.GuardClauses has support for ReSharper since version 4.x. Via [Contract Annotations](https://www.jetbrains.com/help/resharper/Contract_Annotations.html), R# knows when assertions do not return a null value and thus removes squiggly lines indicating a possible `NullReferenceException`.
