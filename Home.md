@@ -70,6 +70,13 @@ public class WebGateway
 }
 ```
 
+In addition to assertions that throw exceptions (all these start with `Must`), **Light.GuardClauses** provides assertions that return a Boolean. Some examples are:
+- `string.IsNullOrWhitespace()`
+- `collection.IsNullOrEmpty()`
+- `enum.IsValidEnumValue()`
+
+You can use these in your branching logic to easily check if an assertion is true or false. 
+
 Every assertion is well-documented - explore them using IntelliSense.
 
 ## Light.GuardClauses is optimized
