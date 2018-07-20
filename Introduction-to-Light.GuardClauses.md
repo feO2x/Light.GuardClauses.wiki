@@ -79,3 +79,9 @@ Since version 4.x, **Light.GuardClauses** is optimized for performance. With the
 Furthermore, **Light.GuardClauses** has support for ReSharper since version 4.x. Via [Contract Annotations](https://www.jetbrains.com/help/resharper/Contract_Annotations.html), R# knows when assertions do not return a null value and thus removes squiggly lines indicating a possible `NullReferenceException`.
 
 And, of course, the functional correctness of **Light.GuardClauses** is covered by a vast suite of automated tests.
+
+## Supported Platforms
+Since version 4.x, Light.GuardClauses supports the following platforms:
+- .NET Standard 1.0 and 2.0
+- .NET 4.5, .NET 4.0, .NET 3.5, .NET 3.5 Compact Framework (it's called WinCE for a reason)
+- Silverlight 5
