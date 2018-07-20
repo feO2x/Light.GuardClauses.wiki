@@ -1,6 +1,4 @@
-# How to structure your precondition checks
-
-## Customizing the parameter name, message, or exception
+# Customizing the parameter name, message, or exception
 
 The main job of **Light.GuardClauses** is to validate your parameters, thus the assertions that start with `Must` always throw an exception that derives from `ArgumentException` (directly or indirectly) by default. You can customize the behavior to your liking.
 
@@ -57,7 +55,7 @@ public void RequestCustomerInfos(Uri uri)
 
 You'll probably use the default assertions most often, but **Light.GuardClauses** allows you to customize everything to your needs if necessary.
 
-## Different ways to call assertions
+# Different ways to call assertions
 
 In all examples so far, you've seen that the assertions of **Light.GuardClauses** were called as extension methods directly on the corresponding parameter. However, you do not have to do that:
 
