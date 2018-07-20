@@ -81,7 +81,7 @@ Furthermore, **Light.GuardClauses** has support for ReSharper since version 4.x.
 And, of course, the functional correctness of **Light.GuardClauses** is covered by a vast suite of automated tests.
 
 ## Supported Platforms
-Since version 4.x, Light.GuardClauses supports the following platforms:
+Since version 4.x, **Light.GuardClauses** supports the following platforms:
 - .NET Standard 1.0 and 2.0
 - .NET 4.5, .NET 4.0, .NET 3.5, .NET 3.5 Compact Framework (it's called WinCE for a reason)
 - Silverlight 5
