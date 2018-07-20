@@ -44,7 +44,7 @@ public class CustomerController : Controller
 }
 ```
 
-Some `exceptionFactory` delegates take parameters to avoid closure, e.g. `MustBeHttpsUrl` passes the specified URI that does not start with HTTPs to your delegate:
+Some `exceptionFactory` delegates take parameters to avoid closure, e.g. `MustBeHttpsUrl` passes the specified URI that does not start with *https://* to your delegate:
 
 ```csharp
 public void RequestCustomerInfos(Uri uri)
