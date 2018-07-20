@@ -2,7 +2,7 @@
 
 ## Customizing the parameter name, message, or exception
 
-The main job of Light.GuardClauses is to validate your parameters, thus the assertions that start with `Must` always throw an exception that derives from `ArgumentException` (directly or indirectly) by default. You can customize the behavior to your liking.
+The main job of **Light.GuardClauses** is to validate your parameters, thus the assertions that start with `Must` always throw an exception that derives from `ArgumentException` (directly or indirectly) by default. You can customize the behavior to your liking.
 
 Every assertion starting with `Must` usually has two overloads. The first one allows you to pass in the `parameterName` and `message` of the exception. This way you can customize the default exception:
 
@@ -55,4 +55,35 @@ public void RequestCustomerInfos(Uri uri)
 }
 ```
 
-You'll probably use the default assertions most often, but Light.GuardClauses allows you to customize everything to your needs if necessary.
+You'll probably use the default assertions most often, but **Light.GuardClauses** allows you to customize everything to your needs if necessary.
+
+## Different ways to call assertions
+
+In all examples so far, you've seen that the assertions of **Light.GuardClauses** were called as extension methods directly on the corresponding parameter. However, you do not have to do that:
+
+```csharp
+public class Foo
+{
+    private readonly Bar _bar;
+    public Foo(Bar bar)
+    {
+        Check.MustNotBeNull(bar, nameof(bar));
+        _bar = bar;
+    }
+}
+```
+
+All assertions are part of the static class `Check` and can be invoked without using the extension method syntax. Furthermore, all assertions that throw an exception return the subject (called `parameter`) when the assertions executed successfully, thus you could also write:
+
+```csharp
+public class Foo
+{
+    private readonly Bar _bar;
+    public Foo(Bar bar)
+    {
+        _bar = Check.MustNotBeNull(bar, nameof(bar));
+    }
+}
+```
+
+Personally, I prefer to use the extension method style, but it's up to you how you want to structure your precondition checks.
