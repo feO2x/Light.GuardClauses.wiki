@@ -4,7 +4,7 @@
 
 The main job of Light.GuardClauses is to validate your parameters, thus the assertions that start with `Must` always throw an exception that derives from `ArgumentException` (directly or indirectly) by default. You can customize the behavior to your liking.
 
-Every assertion of Light.GuardClauses has an overload where you can pass in the `parameterName` and `message` of the exception. This allows you to customize the default exception:
+Every assertion starting with `Must` usually has two overloads. The first one allows you to pass in the `parameterName` and `message` of the exception. This way you can customize the default exception:
 
 ```csharp
 public class ConsoleWriter
@@ -30,7 +30,7 @@ public class Entity
 
 However, you are not obligated to use `parameterName` or `message`. These are optional, and in my opinion it's perfectly fine to not use these in application development where code stays within your team.
 
-The second overload allows you to throw your custom exception. To achieve that, you pass in a factory delegate that creates the exception instance:
+The second overload allows you to throw your custom exception. To achieve that, you pass in a factory delegate called `exceptionFactory` that creates the exception instance:
 
 ```csharp
 public class CustomerController : Controller
@@ -44,7 +44,7 @@ public class CustomerController : Controller
 }
 ```
 
-Some of these overloads pass in the parameters that are checked, the factory delegate takes some parameters in these cases:
+Some `exceptionFactory` delegates take parameters to avoid closure, e.g. `MustBeHttpsUrl` passes the specified URI that does not start with HTTPs to your delegate:
 
 ```csharp
 public void RequestCustomerInfos(Uri uri)
