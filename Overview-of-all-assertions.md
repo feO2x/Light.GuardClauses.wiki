@@ -135,3 +135,13 @@ Checks if the specified `condition` is true and throws an `InvalidOperationExcep
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.2458ns   | 0.0000ns              | N/A                   | N/A                   |
 | Core    | Asus Zephyrus | 0.0952ns   | 0.0555ns              | N/A                   | N/A                   |
+
+## InvalidState
+
+Checks if the specified `condition` is true and throws an `InvalidStateException` in this case.
+
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.2438ns   | 0.0000ns              | N/A                   | N/A                   |
+| Core    | Asus Zephyrus | 0.0961ns   | 0.0574ns              | N/A                   | N/A                   |
