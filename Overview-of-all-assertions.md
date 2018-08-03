@@ -172,3 +172,9 @@ Ensures that `parameter` and `other` do not point to the same object instance, o
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.0000ns   | 0.0000ns              | 0.0000ns              | 7.5836ns              |
 | Core    | Asus Zephyrus | 0.5529ns   | 0.3086ns              | 1.6367ns              | 8.1591ns              |
+
+## MustBe
+
+Ensures that `parameter` is equal to `other` using the default equality comparer, or otherwise throws a `ValuesNotEqualException`.
+
+Performance Benchmark TBD.
