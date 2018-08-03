@@ -146,7 +146,7 @@ Checks if the specified `condition` is true and throws an `InvalidStateException
 | Clr     | Asus Zephyrus | 0.2438ns   | 0.0000ns              | N/A                   | N/A                   |
 | Core    | Asus Zephyrus | 0.0961ns   | 0.0574ns              | N/A                   | N/A                   |
 
-## MustHaveValue (for `Nullable<T>`)
+## MustHaveValue (for Nullable<T>)
 
 Ensures that the specified nullable has a value and returns it, or otherwise throws a `NullableHasNoValueException`.
 
@@ -154,3 +154,12 @@ Ensures that the specified nullable has a value and returns it, or otherwise thr
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.1945ns   | 0.2448ns              | 0.9804ns              | 1.9334ns              |
 | Core    | Asus Zephyrus | 0.2005ns   | 0.1791ns              | 1.4512ns              | 1.7156ns              |
+
+## IsSameAs
+
+Checks if `parameter` and `other` point to the same object.
+
+| Runtime | Ran On        | Imperative | v5.0     | 
+| ------  | -----         | ---------: | -------: | 
+| Clr     | Asus Zephyrus | 0.0000ns   | 0.2446ns | 
+| Core    | Asus Zephyrus | 0.0000ns   | 0.0000ns |  
