@@ -93,3 +93,9 @@ Ensures that `parameter` can be casted to `T` and returns the casted value, or o
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.0000ns   | 0.4593ns              | 0.8822ns              | 14.0487ns             |
 | Core    | Asus Zephyrus | 0.6249ns   | 1.0564ns              | 2.0830ns              | 12.4618ns             |
+
+## IsValidEnumValue
+
+Checks if the specified value is a valid enum value of its type. This is true when the specified value is one of the constants defined in the enum, or a valid flags combination when the enum type is marked with the `FlagsAttribute`.
+
+See `MustBeValidEnumValue` for performance results.
