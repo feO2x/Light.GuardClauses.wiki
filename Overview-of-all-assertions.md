@@ -111,9 +111,19 @@ Ensures that the specified enum value is valid, or otherwise throws an `EnumValu
 | Clr     | Asus Zephyrus | 204.03ns   | 39.17ns               | 40.74ns               | 56.45ns               |
 | Core    | Asus Zephyrus | 136.55ns   | 37.30ns               | 40.59ns               | 47.20ns               |
 
-**Benchmark results for enum with FlagsAttribute**
+**Benchmark results for enum with `FlagsAttribute`**
 
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | N/A        | 50.39ns               | 54.37ns               | N/A                   |
 | Core    | Asus Zephyrus | N/A        | 51.76ns               | 58.69ns               | N/A                   |
+
+## MustNotBeEmpty (for GUIDs)
+
+Ensures that the specified GUID is not empty, or otherwise throws an `EmptyGuidException`.
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 1.801ns    | 1.945ns               | 2.912ns               | 10.903ns              |
+| Core    | Asus Zephyrus | 2.453ns    | 2.647ns               | 4.396ns               | 11.258ns              |
+
