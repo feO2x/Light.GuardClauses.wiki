@@ -127,3 +127,11 @@ Ensures that the specified GUID is not empty, or otherwise throws an `EmptyGuidE
 | Clr     | Asus Zephyrus | 1.801ns    | 1.945ns               | 2.912ns               | 10.903ns              |
 | Core    | Asus Zephyrus | 2.453ns    | 2.647ns               | 4.396ns               | 11.258ns              |
 
+## InvalidOperation
+
+Checks if the specified `condition` is true and throws an `InvalidOperationException` in this case.
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.2458ns   | 0.0000ns              | N/A                   | N/A                   |
+| Core    | Asus Zephyrus | 0.0952ns   | 0.0555ns              | N/A                   | N/A                   |
