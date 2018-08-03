@@ -37,8 +37,8 @@ Frequency=2156250 Hz, Resolution=463.7681 ns, Timer=TSC
 # Common Assertions
 
 ## MustNotBeNull
-Ensures that the specified object reference is not null.
-Throws an `ArgumentNullException` otherwise.
+
+Ensures that the specified object reference is not null, or otherwise throws an `ArgumentNullException`.
 
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
