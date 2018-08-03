@@ -49,8 +49,7 @@ Ensures that the specified object reference is not null, or otherwise throws an 
 
 ## MustNotBeDefault
 
-Ensures that the specified parameter is not the default value, or otherwise throws an `ArgumentNullException`
-for reference types, or an `ArgumentDefaultException` for value types.
+Ensures that the specified parameter is not the default value, or otherwise throws an `ArgumentNullException` for reference types, or an `ArgumentDefaultException` for value types.
 
 **Performance for Reference Types**
 
@@ -67,3 +66,21 @@ for reference types, or an `ArgumentDefaultException` for value types.
 | Core    | Asus Zephyrus | 0.0311ns   | 1.1403ns              | 2.3104ns              | 12.8575ns (24B)       |
 
 Please note that the performance values for Value Types are only true for version 5.0.1 and above.
+
+## MustNotBeNullReference
+
+Ensures that the specified parameter is not null when `T` is a reference type, or otherwise throws an `ArgumentNullException`. PLEASE NOTICE: you should only use this assertion in generic contexts, use `MustNotBeNull` by default.
+
+**Performance result for reference types:**
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.0019ns   | 0.3549ns              | 0.8020ns              | N/A                   |
+| Core    | Asus Zephyrus | 0.0560ns   | 0.0000ns              | 0.7922ns              | N/A                   |
+
+**Performance result for value types:**
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.0005ns   | 0.0268ns              | 0.7581ns              | N/A                   |
+| Core    | Asus Zephyrus | 0.0286s    | 0.0000ns              | 1.4136ns              | N/A                   |
