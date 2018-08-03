@@ -162,4 +162,13 @@ Checks if `parameter` and `other` point to the same object.
 | Runtime | Ran On        | Imperative | v5.0     | 
 | ------  | -----         | ---------: | -------: | 
 | Clr     | Asus Zephyrus | 0.0000ns   | 0.2446ns | 
-| Core    | Asus Zephyrus | 0.0000ns   | 0.0000ns |  
+| Core    | Asus Zephyrus | 0.0000ns   | 0.0000ns |
+
+## MustNotBeSameAs
+
+Ensures that `parameter` and `other` do not point to the same object instance, or otherwise throws a `SameObjectReferenceException`. 
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.0000ns   | 0.0000ns              | 0.0000ns              | 7.5836ns              |
+| Core    | Asus Zephyrus | 0.5529ns   | 0.3086ns              | 1.6367ns              | 8.1591ns              |
