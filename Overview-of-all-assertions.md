@@ -1,0 +1,48 @@
+# Whats on this page?
+
+On this page, you can get an overview of all assertions that **Light.GuardClauses** provides, how they behave in general, and what their performance characteristics are.
+
+The benchmarks were performed around the beginning of August 2018 with the awesome tool [Benchmark.NET](https://github.com/dotnet/BenchmarkDotNet). Each assertion has a table associated with it where you can find the following things:
+- the runtime that was used to perform the benchmark
+- the computer that ran the benchmark
+- the benchmark results which consists of the amount of time it took to execute the assertion (usually in nanoseconds) as well as the number of bytes allocated (if any)
+  - Imperative: imperative implementation (i.e. an `if` statement that throws an exception at the beginning of a method)
+  - v5.0 Custom Parameter: Light.GuardClauses version 5.0 assertion specifying a custom parameter name (e.g. `customer.MustNotBeNull(nameof(customer));`)
+  - v5.0 Custom Exception: Light.GuardClauses version 5.0 assertion specifying a custom exception delegate (e.g. `customer.MustNotBeNull(() => new CustomException());`)
+  - v3.5 Custom Parameter: older Light.Guardclauses version 3.5 which was the last "unoptimized" version
+
+A note on the benchmarks: when you see a time value being 0.0ns, then Benchmark.NET had difficulties measuring the exact value. Many assertions of Light.GuardClauses do not have long execution times. I noticed this happens when an assertion usually takes less than 0.3ns to execute (and the error being correspondingly high). And, of course: these benchmarks only measure the time and memory when everything is fine. I'm not interested in the execution times of throwing an exception because in production environments, these checks should never fail.
+
+The benchmarks were performed on the following computers:
+
+**Asus Zephyrus M GM501GS**
+
+- BenchmarkDotNet=v0.11.0, OS=Windows 10.0.17134.165 (1803/April2018Update/Redstone4)
+- Intel Core i7-8750H CPU 2.20GHz (Max: 2.21GHz) (Coffee Lake), 1 CPU, 12 logical and 6 physical cores
+Frequency=2156250 Hz, Resolution=463.7681 ns, Timer=TSC
+- .NET Core SDK=2.1.302
+- [Host] : .NET Core 2.1.2 (CoreCLR 4.6.26628.05, CoreFX 4.6.26629.01), 64bit RyuJIT
+- Clr    : .NET Framework 4.7.2 (CLR 4.0.30319.42000), 64bit RyuJIT-v4.7.3131.0
+- Core   : .NET Core 2.1.2 (CoreCLR 4.6.26628.05, CoreFX 4.6.26629.01), 64bit RyuJIT
+
+**Microsoft Surface Pro 4**
+
+- BenchmarkDotNet=v0.10.14, OS=Windows 10.0.17134
+- Intel Core i5-6300U CPU 2.40GHz (Skylake), 1 CPU, 4 logical and 2 physical cores
+- .NET Core SDK=2.1.302
+- [Host] : .NET Core 2.1.2 (CoreCLR 4.6.26628.05, CoreFX 4.6.26629.01), 64bit RyuJIT
+- Clr    : .NET Framework 4.7.1 (CLR 4.0.30319.42000), 64bit RyuJIT-v4.7.3131.0
+- Core   : .NET Core 2.1.2 (CoreCLR 4.6.26628.05, CoreFX 4.6.26629.01), 64bit RyuJIT 
+
+# Common Assertions
+
+## MustNotBeNull
+Ensures that the specified object reference is not null.
+Throws an `ArgumentNullException` otherwise.
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.0000ns   | 0.0000ns              | 0.4586ns              | 7.1406ns              |
+| Clr     | Surface Pro 4 | 0.0191ns   | 0.0000ns              | 0.2480ns              | 9.9132ns              |
+| Core    | Asus Zephyrus | 0.3017ns   | 0.0000ns              | 0.9839ns              | 7.7788ns              |
+| Core    | Surface Pro 4 | 0.0000ns   | 0.4381ns              | 1.3931ns              | 10.5518ns             |
