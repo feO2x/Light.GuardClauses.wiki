@@ -99,3 +99,21 @@ Ensures that `parameter` can be casted to `T` and returns the casted value, or o
 Checks if the specified value is a valid enum value of its type. This is true when the specified value is one of the constants defined in the enum, or a valid flags combination when the enum type is marked with the `FlagsAttribute`.
 
 See `MustBeValidEnumValue` for performance results.
+
+## MustBeValidEnumValue
+
+Ensures that the specified enum value is valid, or otherwise throws an `EnumValueNotDefinedException`. An enum value is valid when the specified value is one of the constants defined in the enum, or a valid flags combination when the enum type is marked with the `FlagsAttribute`.
+
+**Benchmark results for enum without `FlagsAttribute`**
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 204.03ns   | 39.17ns               | 40.74ns               | 56.45ns               |
+| Core    | Asus Zephyrus | 136.55ns   | 37.30ns               | 40.59ns               | 47.20ns               |
+
+**Benchmark results for enum with FlagsAttribute**
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | N/A        | 50.39ns               | 54.37ns               | N/A                   |
+| Core    | Asus Zephyrus | N/A        | 51.76ns               | 58.69ns               | N/A                   |
