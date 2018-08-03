@@ -53,7 +53,7 @@ public void RequestCustomerInfos(Uri uri)
 }
 ```
 
-It's important to understand that your `exceptionFactory` delegate is always called, no matter which check fails inside an assertion. This is especially interesting for assertions that check several things (like `MustBeHttpsUrl` above which checks for null, for the URI being absolute, and for the URI having a the HTTPS scheme).
+It's important to understand that your `exceptionFactory` delegate is always called, no matter which check fails inside an assertion. This is especially interesting for assertions that check several things (like `MustBeHttpsUrl` above which checks for null, for the URI being absolute, and for the URI having the HTTPS scheme).
 
 You'll probably use the default assertions most often, but **Light.GuardClauses** allows you to customize everything to your needs if necessary.
 
