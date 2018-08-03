@@ -84,3 +84,12 @@ Ensures that the specified parameter is not null when `T` is a reference type, o
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.0005ns   | 0.0268ns              | 0.7581ns              | N/A                   |
 | Core    | Asus Zephyrus | 0.0286s    | 0.0000ns              | 1.4136ns              | N/A                   |
+
+## MustBeOfType
+
+Ensures that `parameter` can be casted to `T` and returns the casted value, or otherwise throws a `TypeCastException`.
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.0000ns   | 0.4593ns              | 0.8822ns              | 14.0487ns             |
+| Core    | Asus Zephyrus | 0.6249ns   | 1.0564ns              | 2.0830ns              | 12.4618ns             |
