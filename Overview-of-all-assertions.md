@@ -46,3 +46,24 @@ Ensures that the specified object reference is not null, or otherwise throws an 
 | Clr     | Surface Pro 4 | 0.0191ns   | 0.0000ns              | 0.2480ns              | 9.9132ns              |
 | Core    | Asus Zephyrus | 0.3017ns   | 0.0000ns              | 0.9839ns              | 7.7788ns              |
 | Core    | Surface Pro 4 | 0.0000ns   | 0.4381ns              | 1.3931ns              | 10.5518ns             |
+
+## MustNotBeDefault
+
+Ensures that the specified parameter is not the default value, or otherwise throws an `ArgumentNullException`
+for reference types, or an `ArgumentDefaultException` for value types.
+
+**Performance for Reference Types**
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.0000ns   | 0.0000ns              | 0.1428ns              | 9.7358ns              |
+| Core    | Asus Zephyrus | 0.3271ns   | 0.3564ns              | 1.3281ns              | 10.8932ns             |
+
+**Performance for Value Types**
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.0668ns   | 5.2399ns              | 5.9860ns              | 12.3157ns (24B)       |
+| Core    | Asus Zephyrus | 0.0311ns   | 1.1403ns              | 2.3104ns              | 12.8575ns (24B)       |
+
+Please note that the performance values for Value Types are only true for version 5.0.1 and above.
