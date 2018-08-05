@@ -246,3 +246,53 @@ Ensures that the specified `parameter` is less than the given `other` value, or 
 | Clr     | Surface Pro 4 | 0.1754ns   | 1.0086ns              | 1.4326ns              | 13.2368ns             |
 | Core    | Asus Zephyrus | 0.2023ns   | 1.4034ns              | 2.6629ns              | 9.7827ns              |
 | Core    | Surface Pro 4 | 0.0949ns   | 0.6688ns              | 2.7045ns              | 13.2217ns             |
+
+## MustNotBeGreaterThanOrEqualTo
+
+Ensures that the specified `parameter` is less than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`.
+
+See `MustBeLessThan` for benchmark results.
+
+## MustBeGreaterThan
+
+Ensures that the specified `parameter` is greater than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`.
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.1196ns   | 0.7637ns              | 1.0408ns              | 9.6945ns              |
+| Clr     | Surface Pro 4 | 0.1721ns   | 1.0163ns              | 1.4225ns              | 13.2294ns             |
+| Core    | Asus Zephyrus | 0.0739ns   | 0.4898ns              | 1.9818ns              | 9.5656ns              |
+| Core    | Surface Pro 4 | 0.1021ns   | 0.6653ns              | 2.7106ns              | 13.0015ns             |
+
+## MustNotBeLessThanOrEqualTo
+
+Ensures that the specified `parameter` is greater than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`.
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.0944ns   | 0.0001ns              | 0.4884ns              | 9.3354ns              |
+| Clr     | Surface Pro 4 | 0.1141ns   | 0.0000ns              | 0.6618ns              | 12.7290ns             |
+| Core    | Asus Zephyrus | 0.1139ns   | 0.0442ns              | 1.3405ns              | 9.2107ns              |
+| Core    | Surface Pro 4 | 0.1480ns   | 0.0512ns              | 1.8095ns              | 12.5551ns             |
+
+## MustNotBeGreaterThan
+
+Ensures that the specified `parameter` is not greater than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`.
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.0792ns   | 0.2347ns              | 0.5280ns              | 8.6150ns              |
+| Clr     | Surface Pro 4 | 0.0889ns   | 0.3245ns              | 0.7169ns              | 11.7063ns             |
+| Core    | Asus Zephyrus | 0.1066ns   | 0.0000ns              | 1.0926ns              | 9.2686ns              |
+| Core    | Surface Pro 4 | 0.1350ns   | 0.0000ns              | 1.4919ns              | 12.5746ns             |
+
+## MustBeLessThanOrEqualTo
+
+Ensures that the specified `parameter` is not greater than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`.
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.0969ns   | 1.3712ns              | 1.8124ns              | 9.7899ns              |
+| Clr     | Surface Pro 4 | 0.1267ns   | 1.8457ns              | 2.5297ns              | 13.2975ns             |
+| Core    | Asus Zephyrus | 0.0965ns   | 1.3677ns              | 2.5359ns              | 9.8026ns              |
+| Core    | Surface Pro 4 | 0.1090ns   | 1.8597ns              | 3.2995ns              | 13.3685ns             |
