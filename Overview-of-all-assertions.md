@@ -296,3 +296,37 @@ Ensures that the specified `parameter` is not greater than the given `other` val
 | Clr     | Surface Pro 4 | 0.1267ns   | 1.8457ns              | 2.5297ns              | 13.2975ns             |
 | Core    | Asus Zephyrus | 0.0965ns   | 1.3677ns              | 2.5359ns              | 9.8026ns              |
 | Core    | Surface Pro 4 | 0.1090ns   | 1.8597ns              | 3.2995ns              | 13.3685ns             |
+
+## IsIn
+
+Checks if the value is within the specified range.
+
+See `MustBeIn` for performance results.
+
+## IsNotIn
+
+Checks if the value is not within the specified range.
+
+See `MustNotBeIn` for performance results.
+
+## MustBeIn
+
+Ensures that `parameter` is within the specified range, or otherwise throws an `ArgumentOutOfRangeException`.
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.2530ns   | 2.8551ns              | 3.3372ns              | 4.1381ns              |
+| Clr     | Surface Pro 4 | 0.3384ns   | 3.9004ns              | 4.5227ns              | 5.6373ns              |
+| Core    | Asus Zephyrus | 0.1267ns   | 2.2790ns              | 4.0267ns              | 4.3610ns              |
+| Core    | Surface Pro 4 | 0.1647ns   | 3.1076ns              | 5.6882ns              | 5.9395ns              |
+
+## MustNotBeIn
+
+Ensures that `parameter` is not within the specified range, or otherwise throws an `ArgumentOutOfRangeException`.
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.2508ns   | 2.0246ns              | 2.6800ns              | 4.1193ns              |
+| Clr     | Surface Pro 4 | 0.3373ns   | 2.7542ns              | 3.6915ns              | 5.5427ns              |
+| Core    | Asus Zephyrus | 0.2770ns   | 2.0246ns              | 2.6800ns              | 4.1193ns              |
+| Core    | Surface Pro 4 | 0.3746ns   | 2.7856ns              | 5.3471ns              | 5.3919ns              |
