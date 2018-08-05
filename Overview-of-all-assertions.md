@@ -43,9 +43,9 @@ Ensures that the specified object reference is not null, or otherwise throws an 
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.0000ns   | 0.0000ns              | 0.4586ns              | 7.1406ns              |
-| Clr     | Surface Pro 4 | 0.0191ns   | 0.0000ns              | 0.2480ns              | 9.9132ns              |
+| Clr     | Surface Pro 4 | 0.0000ns   | 0.0000ns              | 0.6062ns              | 9.6970ns              |
 | Core    | Asus Zephyrus | 0.3017ns   | 0.0000ns              | 0.9839ns              | 7.7788ns              |
-| Core    | Surface Pro 4 | 0.0000ns   | 0.4381ns              | 1.3931ns              | 10.5518ns             |
+| Core    | Surface Pro 4 | 0.3524ns   | 0.0000ns              | 1.3231ns              | 10.5766ns             |
 
 ## MustNotBeDefault
 
@@ -56,14 +56,18 @@ Ensures that the specified parameter is not the default value, or otherwise thro
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.0000ns   | 0.0000ns              | 0.1428ns              | 9.7358ns              |
+| Clr     | Surface Pro 4 | 0.0000ns   | 0.0000ns              | 0.1967ns              | 12.6108ns             |
 | Core    | Asus Zephyrus | 0.3271ns   | 0.3564ns              | 1.3281ns              | 10.8932ns             |
+| Core    | Surface Pro 4 | 0.3787ns   | 0.4960ns              | 1.7124ns              | 14.0789ns             |
 
 **Performance for Value Types**
 
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.0668ns   | 5.2399ns              | 5.9860ns              | 12.3157ns (24B)       |
+| Clr     | Surface Pro 4 | 0.0769ns   | 6.8190ns              | 7.3288ns              | 16.3819ns (24B)       |
 | Core    | Asus Zephyrus | 0.0311ns   | 1.1403ns              | 2.3104ns              | 12.8575ns (24B)       |
+| Core    | Surface Pro 4 | 0.0330ns   | 1.5056ns              | 2.9813ns              | 17.2990ns (24B)       |
 
 Please note that the performance values for Value Types are only true for version 5.0.1 and above.
 
@@ -76,14 +80,18 @@ Ensures that the specified parameter is not null when `T` is a reference type, o
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.0019ns   | 0.3549ns              | 0.8020ns              | N/A                   |
+| Clr     | Surface Pro 4 | 0.0069ns   | 0.4004ns              | N/A                   | N/A                   |
 | Core    | Asus Zephyrus | 0.0560ns   | 0.0000ns              | 0.7922ns              | N/A                   |
+| Core    | Surface Pro 4 | 0.0949ns   | 0.0000ns              | N/A                   | N/A                   |
 
 **Performance result for value types:**
 
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.0005ns   | 0.0268ns              | 0.7581ns              | N/A                   |
+| Clr     | Surface Pro 4 | 0.0241ns   | 0.4004ns              | N/A                   | N/A                   |
 | Core    | Asus Zephyrus | 0.0286s    | 0.0000ns              | 1.4136ns              | N/A                   |
+| Core    | Surface Pro 4 | 0.0021s    | 0.0000ns              | N/A                   | N/A                   |
 
 ## MustBeOfType
 
@@ -92,7 +100,9 @@ Ensures that `parameter` can be casted to `T` and returns the casted value, or o
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.0000ns   | 0.4593ns              | 0.8822ns              | 14.0487ns             |
+| Clr     | Surface Pro 4 | 0.0001ns   | 0.6893ns              | 1.2326ns              | 19.1403ns             |
 | Core    | Asus Zephyrus | 0.6249ns   | 1.0564ns              | 2.0830ns              | 12.4618ns             |
+| Core    | Surface Pro 4 | 0.6637ns   | 1.3386ns              | 2.8203ns              | 16.9133ns             |
 
 ## IsValidEnumValue
 
@@ -109,14 +119,18 @@ Ensures that the specified enum value is valid, or otherwise throws an `EnumValu
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 204.03ns   | 39.17ns               | 40.74ns               | 56.45ns               |
+| Clr     | Surface Pro 4 | 281.12ns   | 58.79ns               | 55.84ns               | 69.10ns               |
 | Core    | Asus Zephyrus | 136.55ns   | 37.30ns               | 40.59ns               | 47.20ns               |
+| Core    | Surface Pro 4 | 183.99ns   | 50.77ns               | 55.69ns               | 64.74ns               |
 
 **Performance results for enum with `FlagsAttribute`**
 
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | N/A        | 50.39ns               | 54.37ns               | N/A                   |
+| Clr     | Surface Pro 4 | N/A        | 73.94ns               | 75.62ns               | N/A                   |
 | Core    | Asus Zephyrus | N/A        | 51.76ns               | 58.69ns               | N/A                   |
+| Core    | Surface Pro 4 | N/A        | 86.31ns               | 83.32ns               | N/A                   |
 
 ## MustNotBeEmpty (for GUIDs)
 
@@ -125,7 +139,9 @@ Ensures that the specified GUID is not empty, or otherwise throws an `EmptyGuidE
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 1.801ns    | 1.945ns               | 2.912ns               | 10.903ns              |
+| Clr     | Surface Pro 4 | 2.192ns    | 2.218ns               | 3.815ns               | 14.877ns              |
 | Core    | Asus Zephyrus | 2.453ns    | 2.647ns               | 4.396ns               | 11.258ns              |
+| Core    | Surface Pro 4 | 3.375ns    | 3.606ns               | 6.097ns               | 15.360ns              |
 
 ## InvalidOperation
 
@@ -134,7 +150,9 @@ Checks if the specified `condition` is true and throws an `InvalidOperationExcep
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.2458ns   | 0.0000ns              | N/A                   | N/A                   |
+| Clr     | Surface Pro 4 | 0.3338ns   | 0.0000ns              | N/A                   | N/A                   |
 | Core    | Asus Zephyrus | 0.0952ns   | 0.0555ns              | N/A                   | N/A                   |
+| Core    | Surface Pro 4 | 0.1076ns   | 0.0728ns              | N/A                   | N/A                   |
 
 ## InvalidState
 
@@ -144,7 +162,9 @@ Checks if the specified `condition` is true and throws an `InvalidStateException
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.2438ns   | 0.0000ns              | N/A                   | N/A                   |
+| Clr     | Surface Pro 4 | 0.3283ns   | 0.0000ns              | N/A                   | N/A                   |
 | Core    | Asus Zephyrus | 0.0961ns   | 0.0574ns              | N/A                   | N/A                   |
+| Core    | Surface Pro 4 | 0.1021ns   | 0.0650ns              | N/A                   | N/A                   |
 
 ## MustHaveValue (for Nullable<T>)
 
@@ -153,7 +173,9 @@ Ensures that the specified nullable has a value and returns it, or otherwise thr
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.1945ns   | 0.2448ns              | 0.9804ns              | 1.9334ns              |
+| Clr     | Surface Pro 4 | 0.2363ns   | 0.3151ns              | 1.3194ns              | 2.6079ns              |
 | Core    | Asus Zephyrus | 0.2005ns   | 0.1791ns              | 1.4512ns              | 1.7156ns              |
+| Core    | Surface Pro 4 | 0.2439ns   | 0.2222ns              | 1.9665ns              | 2.2955ns              |
 
 ## IsSameAs
 
@@ -162,7 +184,9 @@ Checks if `parameter` and `other` point to the same object.
 | Runtime | Ran On        | Imperative | v5.0     | 
 | ------  | -----         | ---------: | -------: | 
 | Clr     | Asus Zephyrus | 0.0000ns   | 0.2446ns | 
+| Clr     | Surface Pro 4 | 0.0000ns   | 0.3364ns |
 | Core    | Asus Zephyrus | 0.0000ns   | 0.0000ns |
+| Core    | Surface Pro 4 | 0.0000ns   | 0.0000ns |
 
 ## MustNotBeSameAs
 
@@ -171,7 +195,9 @@ Ensures that `parameter` and `other` do not point to the same object instance, o
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.0000ns   | 0.0000ns              | 0.0000ns              | 7.5836ns              |
+| Clr     | Surface Pro 4 | 0.0000ns   | 0.0000ns              | 0.0013ns              | 9.8948ns              |
 | Core    | Asus Zephyrus | 0.5529ns   | 0.3086ns              | 1.6367ns              | 8.1591ns              |
+| Core    | Surface Pro 4 | 0.7221ns   | 0.4062ns              | 2.1138ns              | 10.6896ns             |
 
 ## MustBe
 
@@ -194,6 +220,6 @@ Ensures that the specified `parameter` is not less than the given `other` value,
 | Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
 | ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
 | Clr     | Asus Zephyrus | 0.1251ns   | 0.7352ns              | 1.0434ns              | 9.7321ns              |
-| Core    | Asus Zephyrus | 0.0744ns   | 0.4908ns              | 1.9751ns              | 9.7202ns              |
 | Clr     | Surface Pro 4 | 0.1754ns   | 1.0086ns              | 1.4326ns              | 13.2368ns             |
+| Core    | Asus Zephyrus | 0.0744ns   | 0.4908ns              | 1.9751ns              | 9.7202ns              |
 | Core    | Surface Pro 4 | 0.0949ns   | 0.6688ns              | 2.7045ns              | 13.2217ns             |
