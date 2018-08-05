@@ -223,3 +223,15 @@ Ensures that the specified `parameter` is not less than the given `other` value,
 | Clr     | Surface Pro 4 | 0.1754ns   | 1.0086ns              | 1.4326ns              | 13.2368ns             |
 | Core    | Asus Zephyrus | 0.0744ns   | 0.4908ns              | 1.9751ns              | 9.7202ns              |
 | Core    | Surface Pro 4 | 0.0949ns   | 0.6688ns              | 2.7045ns              | 13.2217ns             |
+
+## MustBeGreaterThanOrEqualTo
+
+Ensures that the specified `parameter` is not less than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`.
+
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.1273ns   | 0.7373ns              | 1.1719ns              | 9.7338ns              |
+| Clr     | Surface Pro 4 | 0.1648ns   | 1.0135ns              | 1.6116ns              | 13.3089ns             |
+| Core    | Asus Zephyrus | 0.0731ns   | 0.4858ns              | 1.9060ns              | 9.7241ns              |
+| Core    | Surface Pro 4 | 0.0949ns   | 0.6731ns              | 2.5526ns              | 13.2522ns             |
