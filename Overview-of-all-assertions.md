@@ -5,7 +5,7 @@ On this page, you can get an overview of all assertions that **Light.GuardClause
 The benchmarks were performed around the beginning of August 2018 with the awesome tool [Benchmark.NET](https://github.com/dotnet/BenchmarkDotNet). Each assertion has a table associated with it where you can find the following things:
 - the runtime that was used to perform the benchmark
 - the computer that ran the benchmark
-- the benchmark results which consists of the amount of time it took to execute the assertion (usually in nanoseconds) as well as the number of bytes allocated (if any)
+- the benchmark results which consists of the mean amount of time it took to execute the assertion (usually in nanoseconds) as well as the number of bytes allocated (if any)
   - Imperative: imperative implementation (i.e. an `if` statement that throws an exception at the beginning of a method)
   - v5.0 Custom Parameter: Light.GuardClauses version 5.0 assertion specifying a custom parameter name (e.g. `customer.MustNotBeNull(nameof(customer));`)
   - v5.0 Custom Exception: Light.GuardClauses version 5.0 assertion specifying a custom exception delegate (e.g. `customer.MustNotBeNull(() => new CustomException());`)
@@ -27,11 +27,11 @@ Frequency=2156250 Hz, Resolution=463.7681 ns, Timer=TSC
 
 **Microsoft Surface Pro 4**
 
-- BenchmarkDotNet=v0.10.14, OS=Windows 10.0.17134
+- BenchmarkDotNet=v0.11.0, OS=Windows 10.0.17134.165 (1803/April2018Update/Redstone4)
 - Intel Core i5-6300U CPU 2.40GHz (Skylake), 1 CPU, 4 logical and 2 physical cores
 - .NET Core SDK=2.1.302
 - [Host] : .NET Core 2.1.2 (CoreCLR 4.6.26628.05, CoreFX 4.6.26629.01), 64bit RyuJIT
-- Clr    : .NET Framework 4.7.1 (CLR 4.0.30319.42000), 64bit RyuJIT-v4.7.3131.0
+- Clr    : .NET Framework 4.7.2 (CLR 4.0.30319.42000), 64bit RyuJIT-v4.7.3131.0
 - Core   : .NET Core 2.1.2 (CoreCLR 4.6.26628.05, CoreFX 4.6.26629.01), 64bit RyuJIT 
 
 # Common Assertions
@@ -175,6 +175,25 @@ Ensures that `parameter` and `other` do not point to the same object instance, o
 
 ## MustBe
 
-Ensures that `parameter` is equal to `other` using the default equality comparer, or otherwise throws a `ValuesNotEqualException`.
+Ensures that `parameter` is equal to `other`, or otherwise throws a `ValuesNotEqualException`.
 
 Performance Benchmark TBD.
+
+## MustNotBe
+
+Ensures that `parameter` is not equal to `other`, or otherwise throws a `ValuesEqualException`.
+
+Performance Benchmark TBD.
+
+# Comparable Assertions
+
+## MustNotBeLessThan
+
+Ensures that the specified `parameter` is not less than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`.
+
+| Runtime | Ran On        | Imperative | v5.0 Custom Parameter | v5.0 Custom Exception | v3.5 Custom Parameter |
+| ------  | -----         | ---------: | --------------------: | --------------------: | --------------------: |
+| Clr     | Asus Zephyrus | 0.1251ns   | 0.7352ns              | 1.0434ns              | 9.7321ns              |
+| Core    | Asus Zephyrus | 0.0744ns   | 0.4908ns              | 1.9751ns              | 9.7202ns              |
+| Clr     | Surface Pro 4 | 0.1754ns   | 1.0086ns              | 1.4326ns              | 13.2368ns             |
+| Core    | Surface Pro 4 | 0.0949ns   | 0.6688ns              | 2.7045ns              | 13.2217ns             |
