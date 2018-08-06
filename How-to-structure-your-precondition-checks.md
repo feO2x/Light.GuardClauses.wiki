@@ -86,4 +86,4 @@ public class Foo
 }
 ```
 
-Personally, I prefer to use the extension method style, but it's up to you how you want to structure your precondition checks.
+Personally, I prefer to use the extension method style, but it's up to you how you want to structure your precondition checks. Also, there's no need to use the assertions of **Light.GuardClauses** everywhere in your code - if you think it's better to use an if statement and throw an exception manually, then do it. **Light.GuardClauses** should be used as a tool, not as a dogma.
