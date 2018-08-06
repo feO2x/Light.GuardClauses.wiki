@@ -1,6 +1,6 @@
 # Whats on this page?
 
-On this page, you can get an overview of all assertions that **Light.GuardClauses** provides, how they behave in general, and what their performance characteristics are.
+On this page, you can get an overview of all assertions that **Light.GuardClauses** provides and what their performance characteristics are.
 
 The benchmarks were performed around the beginning of August 2018 with the awesome tool [Benchmark.NET](https://github.com/dotnet/BenchmarkDotNet). Each assertion has a table associated with it where you can find the following things:
 - the runtime that was used to perform the benchmark
