@@ -11,7 +11,7 @@ And that's it - I hope to see a lot of feedback and PRs from you! Let's get into
 
 ### Visual Studio and MSBuild
 
-Light.GuardClauses uses the MSBuild 15 csproj format that allows [multi-targeting different framework versions](https://docs.microsoft.com/en-us/visualstudio/msbuild/msbuild-multitargeting-overview). Thus you should have a version of Visual Studio or MSBuild to that supports this "new" csproj format (15.6 or later). Personally, I encourage you to use the latest RTM version of VS / MSBuild as this is normally the one that I use myself.
+Light.GuardClauses uses the MSBuild 15 csproj format that allows [multi-targeting different framework versions](https://docs.microsoft.com/en-us/visualstudio/msbuild/msbuild-multitargeting-overview). Thus you should have a version of Visual Studio or MSBuild that supports this "new" csproj format (15.6 or later). Personally, I encourage you to use the latest RTM version of VS / MSBuild as this is normally the one that I use myself.
 
 ### Overview of the different projects
 
