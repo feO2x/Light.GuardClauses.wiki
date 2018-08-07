@@ -43,4 +43,63 @@ In this file, you can specify which TargetFrameworks should be used like this:
 </Project>
 ```
 
-**Be careful:** Light.GuardClauses only supports the mentioned frameworks in the list above. If you use any other target frameworks that are not listed, there is no guarantee that the source code will compile.
+**Be careful:** Light.GuardClauses only supports the mentioned frameworks in the list above. If you use any other target framework that is not listed, there is no guarantee that the source code will compile.
+
+## An example of a typical assertion
+
+You wonder what a typical assertion looks like? Let's take a look at the actual implementation of `MustNotBeNullOrEmpty` for strings to give you an idea:
+
+```csharp
+        /// <summary>
+        /// Ensures that the specified string is not null or empty, or otherwise throws an <see cref="ArgumentNullException" /> or <see cref="EmptyStringException" />.
+        /// </summary>
+        /// <param name="parameter">The string to be checked.</param>
+        /// <param name="parameterName">The name of the parameter (optional).</param>
+        /// <param name="message">The message that will be passed to the resulting exception (optional).</param>
+        /// <exception cref="EmptyStringException">Thrown when <paramref name="parameter" /> is an empty string.</exception>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameter" /> is null.</exception>
+#if (NETSTANDARD2_0 || NETSTANDARD1_0 || NET45 || SILVERLIGHT)
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+#endif
+        [ContractAnnotation("parameter:null => halt; parameter:notnull => notnull")]
+        public static string MustNotBeNullOrEmpty(this string parameter, string parameterName = null, string message = null)
+        {
+            if (parameter == null)
+                Throw.ArgumentNull(parameterName, message);
+            if (parameter.Length == 0)
+                Throw.EmptyString(parameterName, message);
+
+            return parameter;
+        }
+
+        /// <summary>
+        /// Ensures that the specified string is not null or empty, or otherwise throws your custom exception.
+        /// </summary>
+        /// <param name="parameter">The string to be checked.</param>
+        /// <param name="exceptionFactory">The delegate that creates your custom exception. <paramref name="parameter" /> is passed to this delegate.</param>
+        /// <exception cref="Exception">Your custom exception thrown when <paramref name="parameter" /> is an empty string or null.</exception>
+#if (NETSTANDARD2_0 || NETSTANDARD1_0 || NET45 || SILVERLIGHT)
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+#endif
+        [ContractAnnotation("parameter:null => halt; parameter:notnull => notnull; exceptionFactory:null => halt")]
+        public static string MustNotBeNullOrEmpty(this string parameter, Func<string, Exception> exceptionFactory)
+        {
+            if (string.IsNullOrEmpty(parameter))
+                Throw.CustomException(exceptionFactory, parameter);
+            return parameter;
+        }
+```
+
+When you want to add your own assertions, please keep the following things in mind:
+
+- Every assertion that throws exceptions (these begin with `Must...`) usually has two overloads: one that takes an optional `parameterName` and `message` and one that takes an `exceptionFactory` to throw a custom exception.
+- Do not throw exceptions within the assertion, use the `Throw` class instead. This is done for performance reasons as methods that only contain a throw statement are handled differently by the runtime (they are treated as cold paths by default which increases CPU instruction throughput, reducing the need to load code from different pages). **Important: measure** (i.e. write a performance benchmark for your new assertion)!
+- Most of the assertions only check one thing, but the example above actually checks two things: the string being null and the string being empty. When implementing your assertions, keep the following things in mind (as every assertion of Light.GuardClauses works this way):
+  - Always pass the `parameterName` and `message` to the resulting exception when the user specified it.
+  - Always throw the custom exception, no matter which check fails inside an assertion.
+- When designing a new assertion, check if it would be useful to introduce a new exception class to the `Light.GuardClauses.Exceptions` namespace (like the `EmptyStringException` in the example above). The name of these exceptions should immediately point the end-user to the problem. Also, these exceptions usually derive from `ArgumentException` (directly or indirectly) as the main purpose of Light.GuardClauses is to validate parameters. Please ensure that this exception can be serialized in the frameworks that support this functionality.
+- When your assertion is not containing too many statements, please apply `MethodImplOptions.AggressiveInlining`. This is done for performance reasons as the JIT will usually inline the statements in the calling method which avoids the method call overhead. **Again, measure!**
+- Where possible, tell R# how the return value looks like using [Contract Annotations](https://www.jetbrains.com/help/resharper/Contract_Annotations.html).
+- Provide XML comments for your assertion
+- Provide automated test that check every code path through the assertion.
+- Provide a benchmark that checks the performance of your new assertion.
