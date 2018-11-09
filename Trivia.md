@@ -28,7 +28,7 @@ public double GetPayAmount() {
 };  
 ```
 
-As you can see, the branching logic was simplified by using `if` statements that immediately return if they apply, which is way easier to grasp for our developer brains. It's also interesting that these Guard Clauses do not throw exceptions - thus a Guard Clause's purpose is not necessarily to stop program execution when a passed in parameter is invalid. 
+As you can see, the branching logic was simplified by using `if` statements that immediately return if they apply, which is way easier to grasp for our developer brains. It's also interesting that these Guard Clauses do not throw exceptions - thus a Guard Clause's purpose is not necessarily to stop program execution when a passed-in parameter is invalid. 
 
 However, most Guard Clauses you'll see in your day-to-day life as a software developer will throw exceptions. This is because their intention is to act as a precondition (or invariant) check. These were first described in Bertrand Meyer's excellent book [Object Oriented Software Construction](https://archive.eiffel.com/doc/oosc/) as part of his **Design by Contract** mechanism. 
 
