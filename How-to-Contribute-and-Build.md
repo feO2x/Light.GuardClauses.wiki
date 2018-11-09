@@ -5,7 +5,7 @@ You thought of an assertion that you'd like to add to Light.GuardClauses? That's
 3. **Create a branch for each feature**: besides the actual implementation, each feature should be tested functionally (in the Light.GuardClauses.Tests project) and performance-wise (in the Light.GuardClauses.Performance project).
 4. **Send me a pull request for each feature**: please keep your pull requests as small as possible. Don't put two or more features in the same pull request. I think small pull requests take considerably less time to evaluate.
 
-And that's it - I hope to see a lot of feedback and PRs from you! Let's get into the nitty-gritty details of setting your machine up.
+And that's it - I hope to see a lot of feedback and PRs from you! Let's get into the nitty-gritty details of setting up your machine.
 
 ## Building the source code
 
