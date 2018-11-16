@@ -49,7 +49,7 @@ public class ConsoleWriter
 public void SetMovieRating(Guid movieId, int numberOfStars)
 {
     movieId.MustNotBeEmpty();
-    numberOfStars.MustBeIn(Range<int>.FromInclusive(0).ToInclusive(5));
+    numberOfStars.MustBeIn(Range.FromInclusive(0).ToInclusive(5));
     
     var movie = _movieRepo.GetById(movieId);
     movie.AddRating(numberOfStars);
