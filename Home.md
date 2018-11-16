@@ -88,7 +88,17 @@ Furthermore, **Light.GuardClauses** has support for ReSharper since version 4.x.
 And, of course, the functional correctness of **Light.GuardClauses** is covered by a vast suite of automated tests.
 
 ## Supported Platforms
+
 Since version 4.x, **Light.GuardClauses** supports the following platforms:
 - .NET Standard 1.0 and 2.0
 - .NET 4.5, .NET 4.0, .NET 3.5, .NET 3.5 Compact Framework (it's called WinCE for a reason)
 - Silverlight 5
+
+## How to Install
+
+Light.GuardClauses is available as a [NuGet package](https://www.nuget.org/packages/Light.GuardClauses/).
+
+- **dotnet CLI**: `dotnet add package Light.GuardClauses`
+- **Visual Studio Package Manager Console**: `Install-Package Light.GuardClauses` 
+
+Also, you can incorporate Light.GuardClauses as a **single source file** where the API is changed to `internal`. This is especially interesting for framework / library developers that do not want to have a dependency on the Light.GuardClauses DLL. You can grab the default .NET Standard 2.0 version in [Light.GuardClauses.SingleFile.cs](https://github.com/feO2x/Light.GuardClauses/blob/master/Light.GuardClauses.SingleFile.cs) or you can use the [Light.GuardClauses.SourceCodeTransformation](https://github.com/feO2x/Light.GuardClauses/tree/master/Code/Light.GuardClauses.SourceCodeTransformation) project to create your custom file.
