@@ -15,19 +15,21 @@ Light.GuardClauses uses the MSBuild 15 csproj format that allows [multi-targetin
 
 ### Overview of the different projects
 
-The source code contains two solution (sln) files that hold a different amount of projects: Light.GuardClauses.sln only contains the production code (Light.GuardClauses.csproj) as well as the functional test project (Light.GuardClauses.Tests.csproj). The second solution Light.GuardClauses.AllProjects contains four additional projects: the performance test project (Light.GuardClauses.Performance.csproj), two analyzer projects that are used to check XML comments, as well as a small unit test project specifically for .NET 3.5 Compact Framework.
+The source code contains two solution (sln) files that hold a different amount of projects: **Light.GuardClauses.sln** contains 
 
-Here is a small listing of the different projects:
-- **Light.GuardClauses**: contains the actual production code. Is built against the following frameworks: `netstandard2.0;netstandard1.0;net45;net40;sl5;net35;net35-cf`
-- **Light.GuardClauses.Tests**: contains the functional tests for the production code. Based on [xUnit.net](https://xunit.github.io/) and [FluentAssertions](https://fluentassertions.com/). Is built against the following frameworks: `netcoreapp2.1;netcoreapp1.1;net47`
-- **Light.GuardClauses.Performance**: contains performance tests using [Benchmark.NET](https://github.com/dotnet/BenchmarkDotNet). Built against `netcoreapp2.1;net47`.
-- **Light.GuardClauses.Tests.Net35CompactFramework**: contains functional tests especially for the .NET 3.5 Compact Framework. Based on Nunit3 CF. Built against `net35-cf`.
-- **Light.GuardClauses.InternalRoslynAnalyzers**: contains analyzers that check if some of the XML comments are always structured in the same way. Built against `netstandard2.0`.
-- **Light.GuardClauses.InternalRoslynAnalyzers.Tests**: contains functional tests for the analyzers. Built against `netcoreapp2.1`.  
+- the production code **Light.GuardClauses.csproj**. It is built against `netstandard2.0;netstandard1.0;net45;net40;sl5;net35;net35-cf` by default.
+- the xunit test project **Light.GuardClauses.Tests.csproj**. It is built against `netcoreapp2.1;netcoreapp1.1;net47` by default.
+- the Benchmark.NET project **Light.GuardClauses.Performance**. It is built against `netcoreapp2.1;net47` by default.
+
+This "smaller" solution can be used when implementing and testing new features. Normally, you should need to use the second solution **Light.GuardClauses.AllProjects** which contains five additional projects: 
+
+- two Roslyn analyzer projects that are used to check XML comments. You can build **Light.GuardClauses.InternalRoslynAnalyzers** and the **Light.GuardClauses** project will automatically pick up the analyzer in .NET Standard 2.0 mode after restarting Visual Studio. The analyzers will tell you when you do not choose the default XML comments for `parameterName` and `message` parameters.
+- a small unit test project specifically for .NET 3.5 Compact Framework (Light.GuardClauses.Tests.Net35CompactFramework)
+- two projects that are used when merging the Light.GuardClauses source code into a single file. You can build and run **Light.GuardClauses.SourceCodeTransformation** to merge all code into a single file. Afterwards you can build **Light.GuardClauses.Source** to ensure that the generated code file can be compiled with .NET Standard 2.0. Furthermore, you can run the Light.GuardClauses.Tests project with `dotnet test --configuration SourceCode` to check if the generated file is semantically valid. Please ensure to temporarily make the enum `StringComparisonType` public (if you choose to make types internal, which is a default setting) because otherwise the tests will fail.
 
 ### Changing the TargetFrameworks for your local development machine
 
-Light.GuardClauses supports a wide range of .NET framework versions. Some of these might not be present on your local development machine (especially the more exotic ones like old .NET versions or Silverlight 5). You can customize which target frameworks should be used for the Light.GuardClauses.csproj and Light.GuardClauses.Tests.csproj projects.
+**Light.GuardClauses** supports a wide range of .NET framework versions. Some of these might not be present on your local development machine (especially the more exotic ones like old .NET versions or Silverlight 5). You can customize which target frameworks should be used for the all the projects that can be found in **Light.GuardClauses.sln**.
 
 To achive that, create a text file named TargetFrameworks.props that resides alongside the corresponding csproj file, just like this:
 
