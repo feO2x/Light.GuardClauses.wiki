@@ -1,6 +1,4 @@
-# Light.GuardClauses
-
-## Easy precondition checks in C# / .NET
+## Light.GuardClauses - easy precondition checks in C# / .NET
 
 As a software developer, you're used to writing `if` statements at the beginning of your methods which validate the parameters that are passed in. Most often you'll probably check for null:
 
