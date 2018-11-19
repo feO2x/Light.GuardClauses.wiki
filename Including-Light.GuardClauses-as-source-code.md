@@ -1,4 +1,4 @@
-**Light.GuardClauses** is not only available as a [NuGet package / DLL](https://www.nuget.org/packages/Light.GuardClauses/), but also as a single source code file. This should be especially interesting for framework / library developers that do want to use **Light.GuardClauses** in their project but not depend on the DLL.
+**Light.GuardClauses** is not only available as a [NuGet package / DLL](https://www.nuget.org/packages/Light.GuardClauses/), but also as a single source code file. This should be especially interesting for framework / library developers that do want to use **Light.GuardClauses** in their projects but not depend on the DLL.
 
 There are two ways to grab the sources.
 
