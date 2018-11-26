@@ -1,7 +1,7 @@
 You thought of an assertion that you'd like to add to Light.GuardClauses? That's awesome! Here is how you can add your ideas to the project:
 
 1. **Create an issue**: before doing anything else, please create an issue where you describe what you have in mind. This way you and I can discuss and coordinate the implementation of your idea.
-2. **Get the source code**: fork and clone the repository. Get accustomed to the way Light.GuardClauses is structured and how the functional and performance tests are written. Please use the same style guide as the rest of source code.
+2. **Get the source code**: fork and clone the repository. Get accustomed to the way Light.GuardClauses is structured and how the functional and performance tests are written. Please use the same style guide as the rest of the source code.
 3. **Create a branch for each feature**: besides the actual implementation, each feature should be tested functionally (in the Light.GuardClauses.Tests project) and performance-wise (in the Light.GuardClauses.Performance project).
 4. **Send me a pull request for each feature**: please keep your pull requests as small as possible. Don't put two or more features in the same pull request. I think small pull requests take considerably less time to evaluate.
 
@@ -21,17 +21,17 @@ The source code contains two solution (sln) files that hold a different amount o
 - the xunit test project **Light.GuardClauses.Tests.csproj**. It is built against `netcoreapp2.1;netcoreapp1.1;net47` by default.
 - the Benchmark.NET project **Light.GuardClauses.Performance**. It is built against `netcoreapp2.1;net47` by default.
 
-This "smaller" solution can be used when implementing and testing new features. Normally, you should need to use the second solution **Light.GuardClauses.AllProjects** which contains five additional projects: 
+This "smaller" solution can be used when implementing and testing new features. Normally, you should not need to use the second solution **Light.GuardClauses.AllProjects** which contains five additional projects: 
 
 - two Roslyn analyzer projects that are used to check XML comments. You can build **Light.GuardClauses.InternalRoslynAnalyzers** and the **Light.GuardClauses** project will automatically pick up the analyzer in .NET Standard 2.0 mode after restarting Visual Studio. The analyzers will tell you when you do not choose the default XML comments for `parameterName` and `message` parameters.
 - a small unit test project specifically for .NET 3.5 Compact Framework (Light.GuardClauses.Tests.Net35CompactFramework)
-- two projects that are used when merging the Light.GuardClauses source code into a single file. You can build and run **Light.GuardClauses.SourceCodeTransformation** to merge all code into a single file. Afterwards you can build **Light.GuardClauses.Source** to ensure that the generated code file can be compiled with .NET Standard 2.0. Furthermore, you can run the Light.GuardClauses.Tests project with `dotnet test --configuration SourceCode` to check if the generated file is semantically valid. Please ensure to temporarily make the enum `StringComparisonType` public (if you choose to make types internal, which is a default setting) because otherwise the tests will fail.
+- two projects that are used when merging the Light.GuardClauses source code into a single file. You can build and run **Light.GuardClauses.SourceCodeTransformation** to merge all code into a single file. Afterwards you can build **Light.GuardClauses.Source** to ensure that the generated code file can be compiled with .NET Standard 2.0. Furthermore, you can run the Light.GuardClauses.Tests project with `dotnet test --configuration SourceCode` to check if the generated file is semantically valid. Please ensure to temporarily make the enum `StringComparisonType` public (if you chose to change the types' accessor to `internal`, which is the default setting) because otherwise the tests will fail.
 
 ### Changing the TargetFrameworks for your local development machine
 
-**Light.GuardClauses** supports a wide range of .NET framework versions. Some of these might not be present on your local development machine (especially the more exotic ones like old .NET versions or Silverlight 5). You can customize which target frameworks should be used for the all the projects that can be found in **Light.GuardClauses.sln**.
+**Light.GuardClauses** supports a wide range of .NET framework versions. Some of these might not be present on your local development machine (especially the more exotic ones like old .NET versions or Silverlight 5). You can customize which target frameworks should be used for all the projects that can be found in **Light.GuardClauses.sln**.
 
-To achive that, create a text file named TargetFrameworks.props that resides alongside the corresponding csproj file, just like this:
+To achive that, create a text file named TargetFrameworks.props that resides alongside the corresponding csproj file (each of them needs its own TargetFramework.props file), just like this:
 
 ![Example of TargetFramework.props](https://raw.githubusercontent.com/feO2x/Light.GuardClauses/master/Images/TargetFrameworksProps.PNG)
 
