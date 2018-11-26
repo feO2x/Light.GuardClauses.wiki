@@ -1,6 +1,6 @@
 # Customizing the parameter name, message, or exception
 
-The main job of **Light.GuardClauses** is to validate your parameters, thus the assertions that start with `Must` always throw an exception that derives from `ArgumentException` (directly or indirectly) by default. You can customize the behavior to your liking.
+The main job of **Light.GuardClauses** is to validate your parameters, thus the assertions that start with `Must` always throw an exception that derives from `ArgumentException` (directly or indirectly) by default. You can customize this behavior to your likings.
 
 Every assertion starting with `Must` usually has two overloads. The first one allows you to pass in the `parameterName` and `message` of the exception. This way you can customize the default exception:
 
