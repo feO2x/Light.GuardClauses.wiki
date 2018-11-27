@@ -46,9 +46,23 @@ starRating.MustBeIn(Range.FromExclusive(0).ToInclusive(5));
 
 ### Assertions for DateTime
 
-
 | Name | Description |
 | ---- | ----------- |
 | MustBeUtc | Ensures that the specified `parameter` uses `DateTimeKind.Utc`, or otherwise throws an `InvalidDateTimeException`. |
 | MustBeLocal | Ensures that the specified `parameter` uses `DateTimeKind.Local`, or otherwise throws an `InvalidDateTimeException`. |
 | MustBeUnspecified | Ensures that the specified `parameter` uses `DateTimeKind.Unspecified`, or otherwise throws an `InvalidDateTimeException`.  |
+
+### Assertions for Collections
+
+| Name | Description |
+| ---- | ----------- |
+| MustHaveCount | Ensures that the collection has the specified number of items, or otherwise throws an `InvalidCollectionCountException`. |
+| IsNullOrEmpty | Checks if the specified collection is null or empty. |
+| MustNotBeNullOrEmpty | Ensures that the collection is not null or empty, or otherwise throws an `ArgumentNullException` or `EmptyCollectionException`. |
+| MustContain | Ensures that the collection contains the specified item, or otherwise throws a `MissingItemException`. |
+| MustNotContain | Ensures that the collection does not contain the specified item, or otherwise throws an `ExistingItemException`. |
+| IsOneOf | Checks if the given `item` is one of the specified `items`. |
+| MustBeOneOf | Ensures that the value is one of the specified items, or otherwise throws a `ValueIsNotOneOfException`. |
+| MustNotBeOneOf | Ensures that the value is not one of the specified items, or otherwise throws a `ValueIsOneOfException`. |
+| MustHaveMinimumCount | Ensures that the collection has at least the specified number of items, or otherwise throws an `InvalidCollectionCountException`. |
+| MustHaveMaximumCount | Ensures that the collection has at most the specified number of items, or otherwise throws an `InvalidCollectionCountException`. |
