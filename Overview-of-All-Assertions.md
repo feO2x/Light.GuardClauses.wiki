@@ -43,3 +43,12 @@ The last four assertions of this group use `Range<T>` instances. These are best 
 ```csharp
 starRating.MustBeIn(Range.FromExclusive(0).ToInclusive(5));
 ```
+
+### Assertions for DateTime
+
+
+| Name | Description |
+| ---- | ----------- |
+| MustBeUtc | Ensures that the specified `parameter` uses `DateTimeKind.Utc`, or otherwise throws an `InvalidDateTimeException`. |
+| MustBeLocal | Ensures that the specified `parameter` uses `DateTimeKind.Local`, or otherwise throws an `InvalidDateTimeException`. |
+| MustBeUnspecified | Ensures that the specified `parameter` uses `DateTimeKind.Unspecified`, or otherwise throws an `InvalidDateTimeException`.  |
