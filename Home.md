@@ -75,7 +75,7 @@ In addition to assertions that throw exceptions (all these start with `Must`), *
 
 You can use these in your branching logic to easily check if an assertion is true or false. 
 
-Every assertion is well-documented - explore them using IntelliSense.
+Every assertion is well-documented - explore them using IntelliSense or check out [this overview](https://github.com/feO2x/Light.GuardClauses/wiki/Overview-of-All-Assertions).
 
 ## Light.GuardClauses is optimized
 
