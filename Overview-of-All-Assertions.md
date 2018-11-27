@@ -66,3 +66,26 @@ starRating.MustBeIn(Range.FromExclusive(0).ToInclusive(5));
 | MustNotBeOneOf | Ensures that the value is not one of the specified items, or otherwise throws a `ValueIsOneOfException`. |
 | MustHaveMinimumCount | Ensures that the collection has at least the specified number of items, or otherwise throws an `InvalidCollectionCountException`. |
 | MustHaveMaximumCount | Ensures that the collection has at most the specified number of items, or otherwise throws an `InvalidCollectionCountException`. |
+
+### Assertions for Strings
+
+| Name | Description |
+| ---- | ----------- |
+| IsNullOrEmpty | Checks if the specified string is null or empty. |
+| MustNotBeNullOrEmpty | Ensures that the specified string is not null or empty, or otherwise throws an `ArgumentNullException` or `EmptyStringException`. |
+| IsNullOrWhiteSpace | Checks if the specified string is null, empty, or contains only white space. |
+| MustNotBeNullOrWhiteSpace | Ensures that the specified string is not null, empty, or contains only white space, or otherwise throws an `ArgumentNullException`, an `EmptyStringException`, or a `WhiteSpaceStringException`. |
+| IsWhiteSpace (char) | Checks if the specified character is a white space character. |
+| IsLetter (char) | Checks if the specified character is a letter. |
+| IsLetterOrDigit (char) | Checks if the specified character is a letter or digit. |
+| IsDigit (char) | Checks if the specified character is a digit. |
+| MustBe | Ensures that the two strings are equal using the specified `comparisonType`, or otherwise throws a `ValuesNotEqualException`. |
+| MustNotBe | Ensures that the two strings are not equal using the specified `comparisonType`, or otherwise throws a `ValuesEqualException`. |
+| MustMatch | Ensures that the string matches the specified regular expression, or otherwise throws an `StringDoesNotMatchException`. |
+| Equals | Checks if the specified strings are equal, using the given comparison rules. This is an overload of the regular `string.Equals` that allows you to use additional comparison types, namely `StringComparisonType.OrdinalIgnoreWhiteSpace` and `StringComparisonType.OrdinalIgnoreCaseIgnoreWhiteSpace`. |
+| MustContain | Ensures that the string contains the specified substring, or otherwise throws a `SubstringException`. |
+| MustNotContain | Ensures that the string does not contain the specified value, or otherwise throws a `SubstringException`. |
+| Contains | Checks if the string contains the specified value using the given comparison type. |
+| IsSubstringOf | Checks if the string is a substring of the other string. |
+| MustBeSubstringOf | Ensures that the string is a substring of the specified other string, or otherwise throws a `SubstringException`. |
+| MustNotBeSubstringOf | Ensures that the string is not a substring of the specified other string, or otherwise throws a `SubstringException`. |
