@@ -1,0 +1,21 @@
+This page contains a all assertions that **Light.GuardClauses** provides to you.
+
+### Common Assertions
+
+| Name | Description |
+| ---- | ----------- |
+| MustNotBeNull | Ensures that the specified object reference is not null, or otherwise throws an `ArgumentNullException`. |
+| MustNotBeDefault | Ensures that the specified parameter is not the default value, or otherwise throws an `ArgumentNullException` for reference types, or an `ArgumentDefaultException` for value types. |
+| MustNotBeNullReference | Ensures that the specified parameter is not null when `T` is a reference type, or otherwise throws an `ArgumentNullException`. PLEASE NOTICE: you should only use this assertion in generic contexts, use `MustNotBeNull` by default. |
+| MustBeOfType | Ensures that `parameter` can be cast to `T` and returns the cast value, or otherwise throws a `TypeCastException`. |
+| IsValidEnumValue | Checks if the specified value is a valid enum value of its type. This is true when the specified value is one of the constants defined in the enum, or a valid flags combination when the enum type is marked with the `FlagsAttribute`. |
+| MustBeValidEnumValue | Ensures that the specified enum value is valid, or otherwise throws an `EnumValueNotDefinedException`. An enum value is valid when the specified value is one of the constants defined in the enum, or a valid flags combination when the enum type is marked with the `FlagsAttribute`. |
+| IsEmpty (Guid) | Checks if the specified GUID is an empty one. |
+| MustNotBeEmpty (Guid) | Ensures that the specified GUID is not empty, or otherwise throws an `EmptyGuidException`. |
+| InvalidOperation | Checks if the specified `condition` is true and throws an `InvalidOperationException` in this case. |
+| InvalidState | Checks if the specified `condition` is true and throws an `InvalidStateException` in this case. |
+| MustHaveValue | Ensures that the specified nullable has a value and returns it, or otherwise throws a `NullableHasNoValueException`. |
+| IsSameAs | Checks if `parameter` and `other` point to the same object. |
+| MustNotBeSameAs | Ensures that `parameter` and `other` do not point to the same object instance, or otherwise throws a `SameObjectReferenceException`. |
+| MustBe | Ensures that `parameter` is equal to `other`, or otherwise throws a `ValuesNotEqualException`. There are overloads that support `IEqualityComparer<T>`. |
+| MustNotBe | Ensures that `parameter` is not equal to `other`, or otherwise throws a `ValuesEqualException`. There are overloads that support `IEqualityComparer<T>`. |
