@@ -103,3 +103,15 @@ starRating.MustBeIn(Range.FromExclusive(0).ToInclusive(5));
 | InheritsFrom | Checks if the given type derives from the specified base class or interface type. Internally, this method uses `IsEquivalentTypeTo` so that constructed generic types and their corresponding generic type definitions are regarded as equal. There is an overload where you can provide a custom `IEqualityComparer<Type>`. |
 | IsOrInheritsFrom | Checks if the given `type` is equal to the specified `otherType` or if it derives from it or implements it. Internally, this method uses `IsEquivalentTypeTo` so that constructed generic types and their corresponding generic type definitions are regarded as equal. There is an overload where you can provide a custom `IEqualityComparer<Type>`. |
 | IsOpenConstructedGenericType | Checks if the given `type` is a generic type that has open generic parameters, but is no generic type definition. |
+
+### Assertions for URIs
+
+| Name | Description |
+| ---- | ----------- |
+| MustBeAbsoluteUri | Ensures that the specified URI is an absolute one, or otherwise throws an `RelativeUriException`. |
+| MustBeRelativeUri | Ensures that the specified URI is a relative one, or otherwise throws a `AbsoluteUriException`. |
+| MustHaveScheme | Ensures that the `parameter` has the specified scheme, or otherwise throws an `InvalidUriSchemeException`.  |
+| MustBeHttpsUrl | Ensures that the specified URI has the "https" scheme, or otherwise throws an `InvalidUriSchemeException`. |
+| MustBeHttpUrl | Ensures that the specified URI has the "http" scheme, or otherwise throws an `InvalidUriSchemeException`. |
+| MustBeHttpOrHttpsUrl | Ensures that the specified URI has the "http" or "https" scheme, or otherwise throws an `InvalidUriSchemeException`. |
+| MustHaveOneSchemeOf | Ensures that the URI has one of the specified schemes, or otherwise throws an `InvalidUriSchemeException`. |
