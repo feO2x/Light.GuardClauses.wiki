@@ -1,5 +1,9 @@
-*This page is still under construction.*
-This page contains all assertions that **Light.GuardClauses** provides to you.
+This page contains all assertions that **Light.GuardClauses** provides to you. Please note the following: 
+
+- every assertion that starts with *Must* throws an exception if one of the internal checks fails. You can customize the exception by providing `parameterName` or `message`, or by using the overload that uses the `exceptionFactory` to create your custom exception instance. 
+- all other assertions return a Boolean value and should usually throw no exceptions (except for `ArgumentNullException`s where necessary).
+
+See [How to Structure Your Precondition Checks](https://github.com/feO2x/Light.GuardClauses/wiki/How-to-Structure-Your-Precondition-Checks) for details.
 
 ### Common Assertions
 
