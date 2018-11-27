@@ -1,4 +1,5 @@
-This page contains a all assertions that **Light.GuardClauses** provides to you.
+*This page is still under construction.*
+This page contains all assertions that **Light.GuardClauses** provides to you.
 
 ### Common Assertions
 
@@ -19,3 +20,20 @@ This page contains a all assertions that **Light.GuardClauses** provides to you.
 | MustNotBeSameAs | Ensures that `parameter` and `other` do not point to the same object instance, or otherwise throws a `SameObjectReferenceException`. |
 | MustBe | Ensures that `parameter` is equal to `other`, or otherwise throws a `ValuesNotEqualException`. There are overloads that support `IEqualityComparer<T>`. |
 | MustNotBe | Ensures that `parameter` is not equal to `other`, or otherwise throws a `ValuesEqualException`. There are overloads that support `IEqualityComparer<T>`. |
+
+### Assertions for IComparable&lt;T>
+
+| Name | Description |
+| ---- | ----------- |
+| MustNotBeLessThan | Ensures that the specified `parameter` is not less than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`. |
+| MustBeGreaterThanOrEqualTo | Ensures that the specified `parameter` is not less than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`. |
+| MustBeLessThan | Ensures that the specified `parameter` is less than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`. |
+| MustNotBeGreaterThanOrEqualTo | Ensures that the specified `parameter` is less than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`. |
+| MustBeGreaterThan | Ensures that the specified `parameter` is greater than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`. |
+| MustNotBeLessThanOrEqualTo | Ensures that the specified `parameter` is greater than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`. |
+| MustNotBeGreaterThan | Ensures that the specified `parameter` is not greater than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`. |
+| MustBeLessThanOrEqualTo | Ensures that the specified `parameter` is not greater than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`. |
+| IsIn | Checks if the value is within the specified range. |
+| IsNotIn | Checks if the value is not within the specified range. |
+| MustBeIn | Ensures that `parameter` is within the specified range, or otherwise throws an `ArgumentOutOfRangeException`. |
+| MustNotBeIn | Ensures that `parameter` is not within the specified range, or otherwise throws an `ArgumentOutOfRangeException`. |
