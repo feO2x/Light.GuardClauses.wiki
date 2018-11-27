@@ -37,3 +37,9 @@ This page contains all assertions that **Light.GuardClauses** provides to you.
 | IsNotIn | Checks if the value is not within the specified range. |
 | MustBeIn | Ensures that `parameter` is within the specified range, or otherwise throws an `ArgumentOutOfRangeException`. |
 | MustNotBeIn | Ensures that `parameter` is not within the specified range, or otherwise throws an `ArgumentOutOfRangeException`. |
+
+The last four assertions of this group use `Range<T>` instances. These are best created via the fluent API they provide, e.g.:
+
+```csharp
+starRating.MustBeIn(Range.FromExclusive(0).ToInclusive(5));
+```
