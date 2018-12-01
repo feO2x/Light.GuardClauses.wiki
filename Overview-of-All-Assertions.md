@@ -113,8 +113,8 @@ starRating.MustBeIn(Range.FromExclusive(0).ToInclusive(5));
 
 | Name | Description |
 | ---- | ----------- |
-| MustBeAbsoluteUri | Ensures that the specified URI is an absolute one, or otherwise throws an `RelativeUriException`. |
-| MustBeRelativeUri | Ensures that the specified URI is a relative one, or otherwise throws a `AbsoluteUriException`. |
+| MustBeAbsoluteUri | Ensures that the specified URI is an absolute one, or otherwise throws a `RelativeUriException`. |
+| MustBeRelativeUri | Ensures that the specified URI is a relative one, or otherwise throws an `AbsoluteUriException`. |
 | MustHaveScheme | Ensures that the `parameter` has the specified scheme, or otherwise throws an `InvalidUriSchemeException`.  |
 | MustBeHttpsUrl | Ensures that the specified URI has the "https" scheme, or otherwise throws an `InvalidUriSchemeException`. |
 | MustBeHttpUrl | Ensures that the specified URI has the "http" scheme, or otherwise throws an `InvalidUriSchemeException`. |
