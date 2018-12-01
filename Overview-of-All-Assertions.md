@@ -86,7 +86,7 @@ starRating.MustBeIn(Range.FromExclusive(0).ToInclusive(5));
 | IsDigit (char) | Checks if the specified character is a digit. |
 | MustBe | Ensures that the two strings are equal using the specified `comparisonType`, or otherwise throws a `ValuesNotEqualException`. |
 | MustNotBe | Ensures that the two strings are not equal using the specified `comparisonType`, or otherwise throws a `ValuesEqualException`. |
-| MustMatch | Ensures that the string matches the specified regular expression, or otherwise throws an `StringDoesNotMatchException`. |
+| MustMatch | Ensures that the string matches the specified regular expression, or otherwise throws a `StringDoesNotMatchException`. |
 | Equals | Checks if the specified strings are equal, using the given comparison rules. This is an overload of the regular `string.Equals` that allows you to use additional comparison types, namely `StringComparisonType.OrdinalIgnoreWhiteSpace` and `StringComparisonType.OrdinalIgnoreCaseIgnoreWhiteSpace`. |
 | MustContain | Ensures that the string contains the specified substring, or otherwise throws a `SubstringException`. |
 | MustNotContain | Ensures that the string does not contain the specified value, or otherwise throws a `SubstringException`. |
