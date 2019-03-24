@@ -94,6 +94,8 @@ starRating.MustBeIn(Range.FromExclusive(0).ToInclusive(5));
 | IsSubstringOf | Checks if the string is a substring of the other string. |
 | MustBeSubstringOf | Ensures that the string is a substring of the specified other string, or otherwise throws a `SubstringException`. |
 | MustNotBeSubstringOf | Ensures that the string is not a substring of the specified other string, or otherwise throws a `SubstringException`. |
+| IsEmailAddress | Checks if the specified string is an email address using the default email regular expression defined in `RegularExpressions.EmailRegex`. There is also an overload to provide a custom regular expression. |
+| MustBeEmailAddress | Ensures that the string is a valid email address using the default email regular expression defined in `RegularExpressions.EmailRegex`, or otherwise throws an `InvalidEmailAddressException`. There is also an overload to provide a custom regular expression. |
 
 ### Assertions for Types
 
