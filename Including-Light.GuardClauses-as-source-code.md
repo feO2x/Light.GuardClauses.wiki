@@ -28,7 +28,8 @@ The [Light.GuardClauses.SourceCodeTransformation](https://github.com/feO2x/Light
     "includeJetBrainsAnnotationsUsing": true,
     "includeJetBrainsAnnotations": true,
     "includeJetBrainsAnnotationsUsing": true,
-    "includeVersionComment": true
+    "includeVersionComment": true,
+    "removeOverloadsWithExceptionFactory": false
 }
 ```
 
@@ -46,3 +47,4 @@ Here is a description of all possible parameters (the names are case-insensitive
 | **IncludeVersionComment** | bool | true | This value indicates whether the version should be printed as a comment at the top of the generated file. |
 | **SourceFolder** | string | *Light.GuardClauses project folder* | The absolute or relative path to the folder that contains the Light.GuardClauses cs files. Usually, you do not have to set this value - it is dynamically resolved to the project folder that contains Light.GuardClauses.csproj |
 | **TargetFile** | string | *..\Light.GuardClauses.Source\Light.GuardClauses.cs* | The absolute or relative path to the target file that will be generated. By default, the file will be written next to the Light.GuardClauses.Source.csproj file. |
+| **RemoveOverloadsWithExceptionFactory** | bool | false | This value indicates whether assertion overloads that use an exception factory delegate are omitted. |
