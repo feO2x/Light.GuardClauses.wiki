@@ -19,7 +19,7 @@ The source code contains two solution (sln) files that hold a different amount o
 
 - the production code **Light.GuardClauses.csproj**. It is built against `netstandard2.0;netstandard1.0;net45;net40;sl5;net35;net35-cf` by default.
 - the xunit test project **Light.GuardClauses.Tests.csproj**. It is built against `netcoreapp2.1;netcoreapp1.1;net47` by default.
-- the Benchmark.NET project **Light.GuardClauses.Performance**. It is built against `netcoreapp2.1;net47` by default.
+- the Benchmark.NET project **Light.GuardClauses.Performance**. It is built against `netcoreapp2.2;net47` by default.
 
 This "smaller" solution can be used when implementing and testing new features. Normally, you should not need to use the second solution **Light.GuardClauses.AllProjects** which contains five additional projects: 
 
