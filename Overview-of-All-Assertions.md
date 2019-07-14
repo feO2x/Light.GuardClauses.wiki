@@ -25,6 +25,8 @@ See [How to Structure Your Precondition Checks](https://github.com/feO2x/Light.G
 | MustNotBeSameAs | Ensures that `parameter` and `other` do not point to the same object instance, or otherwise throws a `SameObjectReferenceException`. |
 | MustBe | Ensures that `parameter` is equal to `other`, or otherwise throws a `ValuesNotEqualException`. There are overloads that support `IEqualityComparer<T>`. |
 | MustNotBe | Ensures that `parameter` is not equal to `other`, or otherwise throws a `ValuesEqualException`. There are overloads that support `IEqualityComparer<T>`. |
+| InvalidArgument | Checks if the specified <paramref name="condition" /> is true and throws an <see cref="ArgumentException" /> in this case. |
+| IsApproximately | Checks if the specified double or float value is approximately the same as the other value, using the given tolerance. |
 
 ### Assertions for IComparable&lt;T>
 
@@ -72,6 +74,18 @@ starRating.MustBeIn(Range.FromExclusive(0).ToInclusive(5));
 | MustHaveMinimumCount | Ensures that the collection has at least the specified number of items, or otherwise throws an `InvalidCollectionCountException`. |
 | MustHaveMaximumCount | Ensures that the collection has at most the specified number of items, or otherwise throws an `InvalidCollectionCountException`. |
 
+### Assertions for Span<T> and ReadOnlySpan<T>
+
+The assertions in this category are only available in .NET Standard 2.0 and .NET 4.5.
+
+| Name | Description |
+| ---- | ----------- |
+| MustHaveLength | Ensures that the span has the specified length, or otherwise throws an `InvalidCollectionCountException`. |
+| MustBeLongerThan | Ensures that the span is longer than the specified length, or otherwise throws an `InvalidCollectionCountException`. |
+| MustBeLongerThanOrEqualTo | Ensures that the span is longer than or equal to the specified length, or otherwise throws an `InvalidCollectionCountException`. |
+| MustBeShorterThan | Ensures that the span is shorter than the specified length, or otherwise throws an `InvalidCollectionCountException`. |
+| MustBeShorterThanOrEqualTo | Ensures that the span is shorter than or equal to the specified length, or otherwise throws an `InvalidCollectionCountException`. |
+
 ### Assertions for Strings
 
 | Name | Description |
@@ -96,6 +110,11 @@ starRating.MustBeIn(Range.FromExclusive(0).ToInclusive(5));
 | MustNotBeSubstringOf | Ensures that the string is not a substring of the specified other string, or otherwise throws a `SubstringException`. |
 | IsEmailAddress | Checks if the specified string is an email address using the default email regular expression defined in `RegularExpressions.EmailRegex`. There is also an overload to provide a custom regular expression. |
 | MustBeEmailAddress | Ensures that the string is a valid email address using the default email regular expression defined in `RegularExpressions.EmailRegex`, or otherwise throws an `InvalidEmailAddressException`. There is also an overload to provide a custom regular expression. |
+| MustBeShorterThan | Ensures that the string is shorter than the specified length, or otherwise throws a `StringLengthException`. |
+| MustBeShorterThanOrEqualTo | Ensures that the string is shorter than or equal to the specified length, or otherwise throws a `StringLengthException`. |
+| MustBeLongerThan | Ensures that the string is longer than the specified length, or otherwise throws a `StringLengthException`. |
+| MustBeLongerThanOrEqualTo | Ensures that the string is longer than or equal to the specified length, or otherwise throws a `StringLengthException`. |
+| MustHaveLengthIn | Ensures that the string's length is within the specified range, or otherwise throws a `StringLengthException`. |
 
 ### Assertions for Types
 
