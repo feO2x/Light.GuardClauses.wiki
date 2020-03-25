@@ -35,7 +35,7 @@ public class CustomerController : Controller
 {
     private readonly ICustomerRepository _repo;
     
-    public CustomerController(ICustomerRepository repo)
+    public CustomerController(ICustomerRepository? repo)
     {
         _repo = repo.MustNotBeNull(() => new StupidTeamMembersException("Who is the idiot that forgot to register ICustomerRepository with the DI container?"));
     }
@@ -45,7 +45,7 @@ public class CustomerController : Controller
 Some `exceptionFactory` delegates take parameters to avoid closure, e.g. `MustBeHttpsUrl` passes the specified URI that does not start with *https://* to your delegate:
 
 ```csharp
-public void RequestCustomerInfos(Uri uri)
+public void RequestCustomerInfos(Uri? uri)
 {
     uri.MustBeHttpsUrl(url => new Exception("Why the heck is your URL \"{url}\" not using HTTPS? What kind of developer are you?");
 
@@ -65,7 +65,7 @@ In all examples so far, you've seen that the assertions of **Light.GuardClauses*
 public class Foo
 {
     private readonly Bar _bar;
-    public Foo(Bar bar)
+    public Foo(Bar? bar)
     {
         Check.MustNotBeNull(bar, nameof(bar));
         _bar = bar;
@@ -79,7 +79,7 @@ All assertions are part of the static class `Check` and can be invoked without u
 public class Foo
 {
     private readonly Bar _bar;
-    public Foo(Bar bar)
+    public Foo(Bar? bar)
     {
         _bar = Check.MustNotBeNull(bar, nameof(bar));
     }
