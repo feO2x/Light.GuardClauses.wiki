@@ -47,7 +47,7 @@ Some `exceptionFactory` delegates take parameters to avoid closure, e.g. `MustBe
 ```csharp
 public void RequestCustomerInfos(Uri? uri)
 {
-    uri.MustBeHttpsUrl(url => new Exception("Why the heck is your URL \"{url}\" not using HTTPS? What kind of developer are you?");
+    uri.MustBeHttpsUrl(url => new Exception($"Why the heck is your URL \"{url}\" not using HTTPS? What kind of developer are you?");
 
     // Further code in your method...
 }
@@ -65,6 +65,7 @@ In all examples so far, you've seen that the assertions of **Light.GuardClauses*
 public class Foo
 {
     private readonly Bar _bar;
+
     public Foo(Bar? bar)
     {
         Check.MustNotBeNull(bar, nameof(bar));
@@ -79,6 +80,7 @@ All assertions are part of the static class `Check` and can be invoked without u
 public class Foo
 {
     private readonly Bar _bar;
+
     public Foo(Bar? bar)
     {
         _bar = Check.MustNotBeNull(bar, nameof(bar));
