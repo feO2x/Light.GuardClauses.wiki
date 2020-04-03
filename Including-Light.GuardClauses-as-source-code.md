@@ -9,7 +9,7 @@ A default source code version is published as part of this repository. Simply co
 This default single-source code file has the following preferences:
 
 - All types use the `internal` modifier. This way the source code of Light.GuardClauses does not extend your own API
-- All preprocessor directives are removed, the source code is compliant with .NET Standard 2.0
+- The source code is compliant with .NET Standard 2.0.
 - The source codes uses Nullable Reference Types.
 - [ReSharper Contract Annotations](https://www.jetbrains.com/help/resharper/Contract_Annotations.html) are included
 
@@ -17,7 +17,7 @@ If this doesn't fit your needs, you can generate your custom single-source-code 
 
 ### Generating a custom single-source-code file
 
-The [Light.GuardClauses.SourceCodeTransformation](https://github.com/feO2x/Light.GuardClauses/tree/master/Code/Light.GuardClauses.SourceCodeTransformation) project can be configured to customize the output of the single-source-code file. You can either create a JSON file called "settings.json" right besides the csproj file of this project, or you can configure the generator via command line arguments (the generator uses [Microsoft.Extensions.Configuration](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-2.1) internally). The default structure of this JSON file looks like this:
+The [Light.GuardClauses.SourceCodeTransformation](https://github.com/feO2x/Light.GuardClauses/tree/master/Code/Light.GuardClauses.SourceCodeTransformation) project can be configured to customize the output of the single-source-code file. You can either create a JSON file called "settings.json" right besides the csproj file of this project, or you can configure the generator via command line arguments (the generator uses [Microsoft.Extensions.Configuration](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration) internally). The default structure of this JSON file looks like this:
 
 ```json
 {
@@ -26,7 +26,6 @@ The [Light.GuardClauses.SourceCodeTransformation](https://github.com/feO2x/Light
     "removeContractAnnotations": false,
     "includeJetBrainsAnnotationsUsing": true,
     "includeJetBrainsAnnotations": true,
-    "includeJetBrainsAnnotationsUsing": true,
     "includeVersionComment": true,
     "removeOverloadsWithExceptionFactory": false,
     "includeCodeAnalysisNullableAttributes": true
