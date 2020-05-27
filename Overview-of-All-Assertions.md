@@ -115,6 +115,8 @@ The assertions in this category are only available in .NET Standard 2.0 and .NET
 | MustBeLongerThan | Ensures that the string is longer than the specified length, or otherwise throws a `StringLengthException`. |
 | MustBeLongerThanOrEqualTo | Ensures that the string is longer than or equal to the specified length, or otherwise throws a `StringLengthException`. |
 | MustHaveLengthIn | Ensures that the string's length is within the specified range, or otherwise throws a `StringLengthException`. |
+| IsNewLine | Checks if the string is either "\n" or "\r\n". This is done independently of the current value of `Environment.NewLine`. |
+| MustBeNewLine | Ensures that the string is either "\n" or "\r\n", or otherwise throws a `StringException`. This is done independently of the current value of `Environment.NewLine`. |
 
 ### Assertions for Types
 
