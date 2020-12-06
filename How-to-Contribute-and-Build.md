@@ -43,7 +43,7 @@ You wonder what a typical assertion looks like? Let's take a look at the actual 
 /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameter" /> is null.</exception>
 [MethodImpl(MethodImplOptions.AggressiveInlining)]
 [ContractAnnotation("parameter:null => halt; parameter:notnull => notnull")]
-public static string MustNotBeNullOrEmpty(this string? parameter, string? parameterName = null, string? message = null)
+public static string MustNotBeNullOrEmpty([ValidatedNotNull] this string? parameter, string? parameterName = null, string? message = null)
 {
     if (parameter == null)
         Throw.ArgumentNull(parameterName, message);
@@ -61,7 +61,7 @@ public static string MustNotBeNullOrEmpty(this string? parameter, string? parame
 /// <exception cref="Exception">Your custom exception thrown when <paramref name="parameter" /> is an empty string or null.</exception>
 [MethodImpl(MethodImplOptions.AggressiveInlining)]
 [ContractAnnotation("parameter:null => halt; parameter:notnull => notnull; exceptionFactory:null => halt")]
-public static string MustNotBeNullOrEmpty(this string? parameter, Func<string?, Exception> exceptionFactory)
+public static string MustNotBeNullOrEmpty([ValidatedNotNull] this string? parameter, Func<string?, Exception> exceptionFactory)
 {
     if (string.IsNullOrEmpty(parameter))
         Throw.CustomException(exceptionFactory, parameter);
@@ -78,7 +78,7 @@ When you want to add your own assertions, please keep the following things in mi
   - Always throw the custom exception, no matter which check fails inside an assertion.
 - When designing a new assertion, check if it would be useful to introduce a new exception class to the `Light.GuardClauses.Exceptions` namespace (like the `EmptyStringException` in the example above). The name of these exceptions should immediately point the end-user to the problem. Also, these exceptions usually derive from `ArgumentException` (directly or indirectly) as the main purpose of Light.GuardClauses is to validate parameters. Please ensure that this exception can be serialized.
 - When your assertion is not containing too many statements, please apply `MethodImplOptions.AggressiveInlining`. This is done for performance reasons as the JIT will usually inline the statements in the calling method which avoids the method call overhead. **Again, measure!**
-- Where possible, tell R# how the return value looks like using [Contract Annotations](https://www.jetbrains.com/help/resharper/Contract_Annotations.html).
+- Where possible, tell R# how the return value looks like using [Contract Annotations](https://www.jetbrains.com/help/resharper/Contract_Annotations.html). Also, apply the `ValidatedNotNullAttribute` where possible to support .NET analyzers / FxCopAnalyzers.
 - Provide XML comments for your assertion
 - Provide automated test that check every code path through the assertion.
 - Provide a benchmark that checks the performance of your new assertion.
