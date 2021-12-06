@@ -28,6 +28,18 @@ This "smaller" solution can be used when implementing and testing new features. 
 
 ### Changing the TargetFrameworks for your local development machine
 
+Light.GuardClauses is built against .NET Standard 2.0 and .NET Standard 2.1. The test project runs on .NET 6 by default, but you can adjust this by creating a file called `TargetFrameworks.props` right next to the Light.GuardClauses.Tests.csproj file and adjust the target frameworks property in there:
+
+```xml
+<Project>
+    <PropertyGroup>
+        <TargetFrameworks>net6.0;net48</TargetFrameworks>
+    </PropertyGroup>
+</Project>
+```
+
+This allows you to run tests on your local dev machine for different frameworks. By default, this file is ignored by git - do not check it in.
+
 ## An example of a typical assertion
 
 You wonder what a typical assertion looks like? Let's take a look at the actual implementation of `MustNotBeNullOrEmpty` for strings to give you an idea:
