@@ -13,6 +13,11 @@ This default single-source code file has the following preferences:
 - The source codes uses Nullable Reference Types.
 - [ReSharper Contract Annotations](https://www.jetbrains.com/help/resharper/Contract_Annotations.html) are included
 
+Depending on your target framework, you might need to reference the following NuGet packages:
+
+- [System.Runtime.CompilerServices.Unsafe](https://www.nuget.org/packages/System.Runtime.CompilerServices.Unsafe/): the `Unsafe.As` method is used in Light.GuardClauses. This is usually required when targeting .NET Standard.
+- [System.Memory](https://www.nuget.org/packages/System.Memory/): Light.GuardClauses also provides assertions for `Span<T>` and `ReadOnlySpan<T>`.
+
 If this doesn't fit your needs, you can generate your custom single-source-code file.
 
 ### Generating a custom single-source-code file
