@@ -28,7 +28,13 @@ The [Light.GuardClauses.SourceCodeTransformation](https://github.com/feO2x/Light
     "includeJetBrainsAnnotations": true,
     "includeVersionComment": true,
     "removeOverloadsWithExceptionFactory": false,
-    "includeCodeAnalysisNullableAttributes": true
+    "includeCodeAnalysisNullableAttributes": true,
+    "includeValidatedNotNullAttribute": true,
+    "removeValidatedNotNull": false,
+    "removeDoesNotReturn": false,
+    "removeNotNullWhen": false,
+    "includeCallerArgumentExpressionAttribute": true,
+    "removeCallerArgumentExpressions": false
 }
 ```
 
@@ -45,4 +51,10 @@ Here is a description of all possible parameters (the names are case-insensitive
 | **SourceFolder** | string | *Light.GuardClauses project folder* | The absolute or relative path to the folder that contains the Light.GuardClauses cs files. Usually, you do not have to set this value - it is dynamically resolved to the project folder that contains Light.GuardClauses.csproj |
 | **TargetFile** | string | *..\Light.GuardClauses.Source\Light.GuardClauses.cs* | The absolute or relative path to the target file that will be generated. By default, the file will be written next to the Light.GuardClauses.Source.csproj file. |
 | **RemoveOverloadsWithExceptionFactory** | bool | false | This value indicates whether assertion overloads that use an exception factory delegate are omitted. |
-| **IncludeCodeAnalysisNullableAttributes** | bool | true | This value indicates if the Code Analysis Attributes for Nullable Reference Types should be included in the single source file. These are necessary for .NET Standard 2.0 as the attributes are only available for .NET Core 3.0 and later versions. |
+| **IncludeCodeAnalysisNullableAttributes** | bool | true | This value indicates whether the Code Analysis Attributes for Nullable Reference Types should be included in the single source file. These are necessary for .NET Standard 2.0 as the attributes are only available for .NET Core 3.0 and later versions. |
+| **IncludeValidatedNotNullAttribute** | bool | true | Indicates whether the definition of the `ValidatedNotNullAttribute` is included in the source code. There is no public version of this attribute from Microsoft yet, so if you want to use it, you should include it. |
+| **RemoveValidatedNotNull** | bool | false | Indicates whether `[ValidatedNotNull]` attributes are removed from `parameter` arguments in assertions. |
+| **RemoveDoesNotReturn** | bool | false | Indicates whether `[DoesNotReturn]` attributes are removed from methods of the `Throw` class. |
+| **RemoveNotNullWhen** | bool | false | Indicates whether `[NotNullWhen]` attributes are removed from arguments of `IsXXX` assertions |
+| **IncludeCallerArgumentExpressionAttribute** | bool | true | Indicates whether the definition of the `CallerArgumentExpressionAttribute` is included in the source code. You can set this to off is your target framework is .NET Core 3.0, .NET 5 or newer. Other frameworks like .NET Standard 2.x or .NET Framework require the definition of this attribute. |
+| **RemoveCallerArgumentExpressions** | bool | false | Indicates whether `[CallerArgumentExpression("parameter")]` attributes are removed from `parameterName` arguments. |
