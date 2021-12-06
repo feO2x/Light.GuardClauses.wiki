@@ -26,7 +26,7 @@ public class Entity
 }
 ```
 
-However, you are not obligated to use `parameterName` or `message`. These are optional, and in my opinion it's perfectly fine to not use these in application development where code stays within your team.
+However, you are not obligated to use `parameterName` or `message`. These are optional, and in my opinion it's perfectly fine to not use these in application development where code stays within your team. Since Light.GuardClauses 10, the `parameterName` is also set automatically to the expression that was used to pass the `parameter` argument - this is done via the [CallerArgumentExpression attribute](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.compilerservices.callerargumentexpressionattribute). Thus you should not have to set `parameterName` explicitly in most of the cases.
 
 The second overload allows you to throw your custom exception. To achieve that, you pass in a factory delegate called `exceptionFactory` that creates the exception instance:
 
@@ -83,9 +83,9 @@ public class Foo
 
     public Foo(Bar? bar)
     {
-        _bar = Check.MustNotBeNull(bar, nameof(bar));
+        _bar = Check.MustNotBeNull(bar);
     }
 }
 ```
 
-Personally, I prefer to use the extension method style, but it's up to you how you want to structure your precondition checks. Also, there's no need to use the assertions of **Light.GuardClauses** everywhere in your code - if you think it's better to use an if statement and throw an exception manually, then do it. **Light.GuardClauses** should be used as a tool, not as a dogma.
+Personally, I prefer to use the extension method style, but it's up to you how you want to structure your precondition checks. Also, there's no need to use the assertions of **Light.GuardClauses** everywhere in your code - if you think it is better to use an if statement and throw an exception manually, then do it. **Light.GuardClauses** should be used as a tool, not as a dogma.
