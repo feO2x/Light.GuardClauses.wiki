@@ -55,7 +55,7 @@ You wonder what a typical assertion looks like? Let's take a look at the actual 
 /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameter" /> is null.</exception>
 [MethodImpl(MethodImplOptions.AggressiveInlining)]
 [ContractAnnotation("parameter:null => halt; parameter:notnull => notnull")]
-public static string MustNotBeNullOrEmpty([ValidatedNotNull] this string? parameter, string? parameterName = null, string? message = null)
+public static string MustNotBeNullOrEmpty([ValidatedNotNull] this string? parameter, [CallerArgumentExpression("parameter")] string? parameterName = null, string? message = null)
 {
     if (parameter == null)
         Throw.ArgumentNull(parameterName, message);
@@ -84,6 +84,7 @@ public static string MustNotBeNullOrEmpty([ValidatedNotNull] this string? parame
 When you want to add your own assertions, please keep the following things in mind:
 
 - Every assertion that throws exceptions (these begin with `Must...`) usually has two overloads: one that takes an optional `parameterName` and `message` and one that takes an `exceptionFactory` to throw a custom exception.
+- The `parameterName` argument should be decorated with the `CallerArgumentExpression` attribute. The C# 10 compiler (or newer) will then set the expression that was used to provide the `parameter` argument as a string automatically.
 - Do not throw exceptions within the assertion, use the `Throw` class instead. This is done for performance reasons as methods that only contain a throw statement are handled differently by the runtime (they are treated as cold paths by default which increases CPU instruction throughput, reducing the need to load code from different pages). **Important: measure** (i.e. write a performance benchmark for your new assertion)!
 - Most of the assertions only check one thing, but the example above actually checks two things: the string being null and the string being empty. When implementing your assertions, keep the following things in mind (as every assertion of Light.GuardClauses works this way):
   - Always pass the `parameterName` and `message` to the resulting exception when the user specified it.
