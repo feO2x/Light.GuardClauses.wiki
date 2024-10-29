@@ -108,6 +108,10 @@ The assertions in this category are only available in .NET Standard 2.0 and .NET
 | IsSubstringOf | Checks if the string is a substring of the other string. |
 | MustBeSubstringOf | Ensures that the string is a substring of the specified other string, or otherwise throws a `SubstringException`. |
 | MustNotBeSubstringOf | Ensures that the string is not a substring of the specified other string, or otherwise throws a `SubstringException`. |
+| MustStartWith | Ensures that the string starts with the specified value, or otherwise throws a `SubstringException`. |
+| MustNotStartWith | Ensures that the string does not start with the specified value, or otherwise throws a `SubstringException`. |
+| MustEndWith | Ensures that the string ends with the specified value, or otherwise throws a `SubstringException`. |
+| MustNotEndWith | Ensures that the string does not end with the specified value, or otherwise throws a `SubstringException`. |
 | IsEmailAddress | Checks if the specified string is an email address using the default email regular expression defined in `RegularExpressions.EmailRegex`. There is also an overload to provide a custom regular expression. |
 | MustBeEmailAddress | Ensures that the string is a valid email address using the default email regular expression defined in `RegularExpressions.EmailRegex`, or otherwise throws an `InvalidEmailAddressException`. There is also an overload to provide a custom regular expression. |
 | MustBeShorterThan | Ensures that the string is shorter than the specified length, or otherwise throws a `StringLengthException`. |
