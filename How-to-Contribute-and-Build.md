@@ -11,7 +11,7 @@ And that's it - I hope to see a lot of feedback and PRs from you! Let's get into
 
 ### Visual Studio and MSBuild
 
-Light.GuardClauses is build for .NET Core 3.1 and .NET Standard 2.0. Thus you should at least install the corresponding [.NET Core 3.1 SDK](https://dotnet.microsoft.com/download/dotnet-core) and use the appropriate version of [Visual Studio 2019](https://visualstudio.microsoft.com/vs/) or the latest version of [Visual Studio Code](https://code.visualstudio.com/).
+Light.GuardClauses is build for .NET 8, .NET Standard 2.0 and .NET Standard 2.1. Thus you should at least install the corresponding [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) and use an appropriate IDE like Visual Studio, Visual Studio Code, or Rider.
 
 ### Overview of the different projects
 
@@ -23,12 +23,12 @@ The source code contains two solution (sln) files that hold a different amount o
 
 This "smaller" solution can be used when implementing and testing new features. Normally, you should not need to use the second solution **Light.GuardClauses.AllProjects** which contains four additional projects: 
 
-- two Roslyn analyzer projects that are used to check XML comments. You can build **Light.GuardClauses.InternalRoslynAnalyzers** and the **Light.GuardClauses** project will automatically pick up the analyzer in .NET Standard 2.0 mode after restarting Visual Studio. The analyzers will tell you when you did not choose the default XML comments for `parameterName` and `message` parameters.
+- two Roslyn analyzer projects that are used to check XML comments. You can build **Light.GuardClauses.InternalRoslynAnalyzers** and the **Light.GuardClauses** project will automatically pick up the analyzer (you might need to restart Visual Studio). The analyzers will tell you when you did not choose the default XML comments for `parameterName` and `message` parameters.
 - two projects that are used when merging the Light.GuardClauses source code into a single file. You can build and run **Light.GuardClauses.SourceCodeTransformation** to merge all code into a single file. Afterwards you can build **Light.GuardClauses.Source** to ensure that the generated code file can be compiled with .NET Standard 2.0.
 
 ### Changing the TargetFrameworks for your local development machine
 
-Light.GuardClauses is built against .NET Standard 2.0 and .NET Standard 2.1. The test project runs on .NET 6 by default, but you can adjust this by creating a file called `TargetFrameworks.props` right next to the Light.GuardClauses.Tests.csproj file and adjust the target frameworks property in there:
+Light.GuardClauses is built against .NET 8, .NET Standard 2.0, and .NET Standard 2.1. The test project runs on .NET 8 by default, but you can adjust this by creating a file called `TargetFrameworks.props` right next to the Light.GuardClauses.Tests.csproj file and adjust the target frameworks property in there:
 
 ```xml
 <Project>
@@ -55,7 +55,7 @@ You wonder what a typical assertion looks like? Let's take a look at the actual 
 /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameter" /> is null.</exception>
 [MethodImpl(MethodImplOptions.AggressiveInlining)]
 [ContractAnnotation("parameter:null => halt; parameter:notnull => notnull")]
-public static string MustNotBeNullOrEmpty([ValidatedNotNull] this string? parameter, [CallerArgumentExpression("parameter")] string? parameterName = null, string? message = null)
+public static string MustNotBeNullOrEmpty([NotNull, ValidatedNotNull] this string? parameter, [CallerArgumentExpression("parameter")] string? parameterName = null, string? message = null)
 {
     if (parameter == null)
         Throw.ArgumentNull(parameterName, message);
@@ -73,7 +73,7 @@ public static string MustNotBeNullOrEmpty([ValidatedNotNull] this string? parame
 /// <exception cref="Exception">Your custom exception thrown when <paramref name="parameter" /> is an empty string or null.</exception>
 [MethodImpl(MethodImplOptions.AggressiveInlining)]
 [ContractAnnotation("parameter:null => halt; parameter:notnull => notnull; exceptionFactory:null => halt")]
-public static string MustNotBeNullOrEmpty([ValidatedNotNull] this string? parameter, Func<string?, Exception> exceptionFactory)
+public static string MustNotBeNullOrEmpty([NotNull, ValidatedNotNull] this string? parameter, Func<string?, Exception> exceptionFactory)
 {
     if (string.IsNullOrEmpty(parameter))
         Throw.CustomException(exceptionFactory, parameter);
@@ -91,7 +91,7 @@ When you want to add your own assertions, please keep the following things in mi
   - Always throw the custom exception, no matter which check fails inside an assertion.
 - When designing a new assertion, check if it would be useful to introduce a new exception class to the `Light.GuardClauses.Exceptions` namespace (like the `EmptyStringException` in the example above). The name of these exceptions should immediately point the end-user to the problem. Also, these exceptions usually derive from `ArgumentException` (directly or indirectly) as the main purpose of Light.GuardClauses is to validate parameters. Please ensure that this exception can be serialized.
 - When your assertion is not containing too many statements, please apply `MethodImplOptions.AggressiveInlining`. This is done for performance reasons as the JIT will usually inline the statements in the calling method which avoids the method call overhead. **Again, measure!**
-- Where possible, tell R# how the return value looks like using [Contract Annotations](https://www.jetbrains.com/help/resharper/Contract_Annotations.html). Also, apply the `ValidatedNotNullAttribute` where possible to support .NET analyzers / FxCopAnalyzers.
+- Where possible, tell R# how the return value looks like using [Contract Annotations](https://www.jetbrains.com/help/resharper/Contract_Annotations.html). Also, apply the `System.Diagnostics.CodeAnalysis.NotNullAttribute` and `ValidatedNotNullAttribute` where possible to support .NET analyzers / FxCopAnalyzers.
 - Provide XML comments for your assertion
 - Provide automated test that check every code path through the assertion.
 - Provide a benchmark that checks the performance of your new assertion.
