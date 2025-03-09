@@ -27,6 +27,7 @@ See [How to Structure Your Precondition Checks](https://github.com/feO2x/Light.G
 | MustNotBe | Ensures that `parameter` is not equal to `other`, or otherwise throws a `ValuesEqualException`. There are overloads that support `IEqualityComparer<T>`. |
 | InvalidArgument | Checks if the specified <paramref name="condition" /> is true and throws an <see cref="ArgumentException" /> in this case. |
 | IsApproximately | Checks if the specified double or float value is approximately the same as the other value, using the given tolerance. |
+| MustBeApproximately | Ensures that the specified <paramref name="parameter" /> is approximately equal to the given other value using the specified tolerance (default is 0.0001), or otherwise throws an `ArgumentOutOfRangeException`. |
 
 ### Assertions for IComparable&lt;T>
 
@@ -40,6 +41,10 @@ See [How to Structure Your Precondition Checks](https://github.com/feO2x/Light.G
 | MustNotBeLessThanOrEqualTo | Ensures that the specified `parameter` is greater than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`. |
 | MustNotBeGreaterThan | Ensures that the specified `parameter` is not greater than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`. |
 | MustBeLessThanOrEqualTo | Ensures that the specified `parameter` is not greater than the given `other` value, or otherwise throws an `ArgumentOutOfRangeException`. |
+| IsGreaterThanOrApproximately | Checks if the specified value is greater than or approximately the same as the other value, using the given tolerance (default is 0.0001). |
+| MustBeGreaterThanOrApproximately | Ensures that the specified parameter is greater than or approximately equal to the given other value, using the specified tolerance (default is 0.0001), or otherwise throws an `ArgumentOutOfRangeException`. |
+| IsLessThanOrApproximately | Checks if the specified value is less than or approximately the same as the other value, using the given tolerance (default is 0.0001). |
+| MustBeLessThanOrApproximately | Ensures that the specified parameter is less than or approximately equal to the given other value, using the specified tolerance (default is 0.0001), or otherwise throws an `ArgumentOutOfRangeException`. |
 | IsIn | Checks if the value is within the specified range. |
 | IsNotIn | Checks if the value is not within the specified range. |
 | MustBeIn | Ensures that `parameter` is within the specified range, or otherwise throws an `ArgumentOutOfRangeException`. |
@@ -49,6 +54,7 @@ The last four assertions of this group use `Range<T>` instances. These are best 
 
 ```csharp
 starRating.MustBeIn(Range.FromExclusive(0).ToInclusive(5));
+starRating.MustBeIn(Range.InclusiveBetween(1, 5));
 ```
 
 ### Assertions for DateTime
@@ -76,8 +82,6 @@ starRating.MustBeIn(Range.FromExclusive(0).ToInclusive(5));
 
 ### Assertions for Span<T> and ReadOnlySpan<T>
 
-The assertions in this category are only available in .NET Standard 2.0 and .NET 4.5.
-
 | Name | Description |
 | ---- | ----------- |
 | MustHaveLength | Ensures that the span has the specified length, or otherwise throws an `InvalidCollectionCountException`. |
@@ -85,6 +89,7 @@ The assertions in this category are only available in .NET Standard 2.0 and .NET
 | MustBeLongerThanOrEqualTo | Ensures that the span is longer than or equal to the specified length, or otherwise throws an `InvalidCollectionCountException`. |
 | MustBeShorterThan | Ensures that the span is shorter than the specified length, or otherwise throws an `InvalidCollectionCountException`. |
 | MustBeShorterThanOrEqualTo | Ensures that the span is shorter than or equal to the specified length, or otherwise throws an `InvalidCollectionCountException`. |
+| IsEmptyOfWhiteSpace | Checks if the specified span is empty or contains only white space characters. |
 
 ### Assertions for Strings
 
